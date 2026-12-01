@@ -5,6 +5,7 @@ import { setupThemeObserver, teardownThemeObserver } from './utils/observers/the
 import { setupShadowObserver, teardownShadowObserver } from './utils/observers/shadow-observer';
 import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-music';
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
+import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { lightModeEnabledStorage, disabledSitesStorage } from './utils/storage';
 import { isInjectableDocument } from './utils/document-type';
 
@@ -44,6 +45,7 @@ export default defineContentScript({
       setupShadowObserver();
       setupAppleMusicFix();
       setupOpencodeFix();
+      setupWechatFix();
     };
 
     const disable = () => {
@@ -55,6 +57,7 @@ export default defineContentScript({
       teardownShadowObserver();
       teardownAppleMusicFix();
       teardownOpencodeFix();
+      teardownWechatFix();
       restoreDarkRules();
       restoreMetaColorScheme();
       removeLightModeStyle();

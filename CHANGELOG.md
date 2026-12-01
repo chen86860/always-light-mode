@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.8.0 (2026-12-01)
+
+### Added
+
+- **WeChat Official Account articles forced to light.** On `mp.weixin.qq.com`, nearly all
+  dark rules live in cross-origin stylesheets on `res.wx.qq.com`. They load without
+  `crossorigin`, so `cssRules` is unreadable and the generic logic skipped them. The CDN sends
+  `Access-Control-Allow-Origin: *`, so the extension now adds `crossorigin="anonymous"` to
+  those `<link>`s and reloads them in CORS mode, then rewrites their dark rules. If a sheet
+  fails to load in CORS mode, `crossorigin` is removed and it loads as before. To avoid a
+  flash, sheets are rewritten in `requestAnimationFrame` before the frame that would paint
+  them, and the page stays transparent (`opacity: 0`, 3 s at most) until the sheets reloaded
+  during parsing are done, since reloaded sheets no longer block first paint.
+
 ## 1.6.1 (2026-11-03)
 
 ### Fixed
