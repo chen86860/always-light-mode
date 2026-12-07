@@ -23,17 +23,13 @@
     "message": "이 사이트는 제외됨",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteNoLight": {
+    "message": "이 사이트에는 라이트 버전이 없습니다",
+    "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"
+  },
   "feedback": {
-    "message": "이메일 피드백",
-    "description": "Popup: feedback section toggle"
-  },
-  "feedbackPlaceholder": {
-    "message": "문제를 설명해 주세요…",
-    "description": "Popup: feedback textarea placeholder"
-  },
-  "feedbackSend": {
-    "message": "보내기",
-    "description": "Popup: feedback send button"
+    "message": "피드백 보내기",
+    "description": "Popup: footer entry that opens the feedback page on the website"
   },
   "sponsor": {
     "message": "후원하기",
@@ -47,8 +43,12 @@
     "message": "이 사이트에서 끄기",
     "description": "Popup: button in the problem panel that turns the extension off for the current site and reloads it"
   },
-  "siteBrokenFeedback": {
-    "message": "이 사이트에서 껐습니다. 어떤 문제가 있었나요? 짧게 알려 주시면 수정에 도움이 됩니다.",
-    "description": "Popup: feedback placeholder shown after turning the current site off because it looked broken"
+  "reportSite": {
+    "message": "이 사이트 신고",
+    "description": "Popup: button under the site row, shown when the site has no light version; opens the feedback page"
+  },
+  "reportProblem": {
+    "message": "문제 신고",
+    "description": "Popup: button in the problem panel that opens the feedback page for the current site"
   }
 }

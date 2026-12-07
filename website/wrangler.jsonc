@@ -3,5 +3,13 @@
   "name": "always-light-mode-website",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-03",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  // 反馈表单（/api/feedback）经 Email Service 发信；发件域名 emmmm.dev 需在 Email Service 中完成接入
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["feedback@emmmm.dev"] }],
+  "vars": {
+    // Turnstile 公开 site key（本地开发在 .dev.vars 里覆盖为官方测试 key）
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAEI_58lEX65crf2_"
+  }
+  // secrets（wrangler secret put）：TURNSTILE_SECRET_KEY、FEEDBACK_TO（收件地址，需为已验证的目标地址）
+  // 本地开发写在 .dev.vars
 }

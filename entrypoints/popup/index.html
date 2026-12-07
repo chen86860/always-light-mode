@@ -39,8 +39,15 @@
         </span>
         <input type="checkbox" id="site-toggle" class="switch" />
       </label>
+      <!-- 改写后页面仍是深色：站点没有浅色版本，引导用户报告而不是默默卸载 -->
+      <button type="button" class="report-site" id="report-site" hidden>
+        <span id="label-report-site">Report this site</span>
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
 
-      <!-- 问题反馈：默认收起；当前站点可关闭时入口为「页面显示异常？」，展开后先给一键关闭，再是邮件反馈 -->
+      <!-- 问题反馈：当前站点可关闭时入口为「页面显示异常？」，展开后先给一键关闭，再是报告问题；否则直接打开官网反馈页 -->
       <section class="feedback">
         <div class="footer-bar">
           <button type="button" class="feedback-toggle" id="feedback-toggle">
@@ -52,7 +59,7 @@
               <path d="M12 3.5 2.5 20h19L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
               <path d="M12 10v4.5M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
-            <span id="label-feedback">Email feedback</span>
+            <span id="label-feedback">Send feedback</span>
           </button>
           <!-- Stripe 赞助入口 -->
           <a class="sponsor" id="sponsor-link" target="_blank" rel="noopener noreferrer">
@@ -65,8 +72,7 @@
         <div class="feedback-body" id="feedback-body">
           <div class="feedback-inner">
             <button type="button" class="turn-off-site" id="turn-off-site" hidden>Turn off for this site</button>
-            <textarea id="feedback-text" rows="3" placeholder="Describe the problem…"></textarea>
-            <button type="button" class="feedback-send" id="feedback-send" disabled>Send</button>
+            <button type="button" class="report-problem" id="report-problem">Report the problem</button>
           </div>
         </div>
       </section>

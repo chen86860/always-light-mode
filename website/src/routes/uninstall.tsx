@@ -3,12 +3,14 @@ import { ArrowLeft, Mail } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark';
 import { resolveCopy } from '@/components/uninstall/copy';
 import UninstallForm from '@/components/uninstall/uninstall-form';
+import { getFeedbackConfig } from '@/lib/feedback-config';
 
 export const Route = createFileRoute('/uninstall')({
   validateSearch: (search: Record<string, unknown>): { v?: string; lang?: string } => ({
     v: typeof search.v === 'string' ? search.v.slice(0, 64) : undefined,
     lang: typeof search.lang === 'string' ? search.lang.slice(0, 35) : undefined,
   }),
+  loader: () => getFeedbackConfig(),
   head: () => ({ meta: [{ title: 'Always Light Mode — Uninstall feedback' }, { name: 'robots', content: 'noindex, nofollow' }] }),
   component: UninstallPage,
 });
@@ -18,6 +20,7 @@ const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/always-light-
 /** 插件卸载后由 runtime.setUninstallURL 打开：/uninstall?v=<版本>&lang=<UI 语言> */
 function UninstallPage() {
   const { v, lang } = Route.useSearch();
+  const { turnstileSiteKey } = Route.useLoaderData();
   const { locale, copy } = resolveCopy(lang);
 
   return (
@@ -44,7 +47,7 @@ function UninstallPage() {
           </a>
           </p>
         </div>
-        <UninstallForm copy={copy} version={v} />
+        <UninstallForm copy={copy} locale={locale} version={v} source="uninstall" turnstileSiteKey={turnstileSiteKey} />
       </main>
     </div>
   );

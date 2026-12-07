@@ -108,6 +108,45 @@ body {
   font-weight: 500;
 }
 
+/* 已启用但页面仍是深色（网站没有浅色版本）：用墨色加粗，不用琥珀色，避免看起来像"已生效" */
+.site-label.warn {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* 紧跟站点行的报告入口：整行按钮，琥珀描边，比底部灰字入口醒目 */
+.report-site {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -2px 0 13px;
+  border: 1px solid var(--sun);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: oklch(0.97 0.03 85);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out);
+}
+
+.report-site:hover {
+  background: oklch(0.94 0.05 82);
+}
+
+.report-site[hidden] {
+  display: none;
+}
+
+.report-site:focus-visible {
+  outline: 2px solid var(--sun-deep);
+  outline-offset: 2px;
+}
+
 /* 扩展关闭或页面不支持时，站点行退场 */
 .panel.off .site,
 .site.unavailable {
@@ -175,7 +214,7 @@ body {
   outline-offset: 2px;
 }
 
-/* ---- 邮件反馈 ---- */
+/* ---- 问题反馈 ---- */
 
 .feedback {
   border-top: 1px solid var(--line);
@@ -287,51 +326,24 @@ body {
   padding: 0 4px 4px;
 }
 
-#feedback-text {
-  margin-top: 4px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: oklch(0.995 0.004 90);
-  color: var(--ink);
-  font: inherit;
-  font-size: 12px;
-  resize: none;
-}
-
-#feedback-text::placeholder {
-  color: var(--ink-faint);
-}
-
-#feedback-text:focus-visible {
-  outline: 2px solid var(--sun);
-  outline-offset: -1px;
-}
-
-.feedback-send {
-  align-self: flex-end;
+.report-problem {
   border: 0;
-  border-radius: 14px;
-  padding: 5px 16px;
+  border-radius: 8px;
+  padding: 8px 10px;
   background: var(--sun-deep);
   color: oklch(0.99 0.008 90);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
+  transition: background 0.2s var(--ease-out);
 }
 
-.feedback-send:hover {
+.report-problem:hover {
   background: oklch(0.66 0.16 60);
 }
 
-.feedback-send:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.feedback-send:focus-visible {
+.report-problem:focus-visible {
   outline: 2px solid var(--sun-deep);
   outline-offset: 2px;
 }

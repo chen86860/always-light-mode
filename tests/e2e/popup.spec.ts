@@ -2,24 +2,28 @@ import { test, expect } from './fixtures';
 import type { Page } from '@playwright/test';
 
 /** popup 作为独立页面打开时伪造活动标签页，并屏蔽会干扰测试的 tabs API */
-const openPopup = async (page: Page, extensionId: string) => {
-  await page.addInitScript(() => {
+const openPopup = async (page: Page, extensionId: string, { stillDark = false } = {}) => {
+  await page.addInitScript((stillDark) => {
     const fake = { id: 999, url: 'https://github.com/', active: true };
-    const w = window as unknown as { __mailto: string | null; __reloaded: number[] };
-    w.__mailto = null;
+    const w = window as unknown as { __opened: string | null; __reloaded: number[] };
+    w.__opened = null;
     w.__reloaded = [];
     chrome.tabs.query = () => Promise.resolve([fake] as never);
     chrome.tabs.reload = ((id: number) => {
       w.__reloaded.push(id);
       return Promise.resolve();
     }) as never;
-    chrome.tabs.sendMessage = (() => Promise.reject(new Error('no receiver'))) as never;
+    // 只模拟 alm-status 应答；ping 仍按"脚本不在"处理
+    chrome.tabs.sendMessage = ((_id: number, message: string) =>
+      message === 'alm-status'
+        ? Promise.resolve({ stillDark })
+        : Promise.reject(new Error('no receiver'))) as never;
     chrome.tabs.create = ((opts: { url: string }) => {
-      w.__mailto = opts.url;
+      w.__opened = opts.url;
       return Promise.resolve({});
     }) as never;
     window.close = () => {};
-  });
+  }, stillDark);
   await page.goto(`chrome-extension://${extensionId}/popup.html`);
   await page.waitForSelector('#site-host');
 };
@@ -67,26 +71,50 @@ test('开关状态机：总开关联动站点开关，排除站点写入存储',
     .toMatchObject({ disabledSites: [] });
 });
 
-test('邮件反馈：主题带插件名、版本与当前网站，正文为用户输入', async ({ context, serviceWorker, extensionId }) => {
+const openedUrl = async (page: Page) => {
+  const url = await page.evaluate(() => (window as unknown as { __opened: string | null }).__opened);
+  return url ? new URL(url) : null;
+};
+
+test('反馈入口打开官网反馈页，带上版本、语言与当前网站', async ({ context, serviceWorker, extensionId }) => {
+  // 排除当前站点后，底部入口是普通的「发送反馈」，点击直接跳转
+  await serviceWorker.evaluate(() => chrome.storage.sync.set({ disabledSites: ['github.com'] }));
+  const page = await context.newPage();
+  await openPopup(page, extensionId);
+
+  expect(await page.textContent('#label-feedback')).toBe('Send feedback');
+  await page.click('#feedback-toggle');
+  const url = await openedUrl(page);
+  expect(url?.origin + url!.pathname).toBe('https://always-light-mode.emmmm.dev/feedback');
+  expect(url?.searchParams.get('v')).toMatch(/^[\d.]+$/);
+  expect(url?.searchParams.get('lang')).toBeTruthy();
+  expect(url?.searchParams.get('site')).toBe('https://github.com/');
+  expect(url?.searchParams.has('reason')).toBe(false);
+});
+
+test('站点没有浅色版本：不再显示已应用，给出报告此网站入口', async ({ context, serviceWorker, extensionId }) => {
+  void serviceWorker;
+  const page = await context.newPage();
+  await openPopup(page, extensionId, { stillDark: true });
+
+  await expect.poll(() => page.textContent('#label-site')).toBe('This site has no light version');
+  expect(await page.isVisible('#report-site')).toBe(true);
+  await page.click('#report-site');
+  const url = await openedUrl(page);
+  expect(url?.searchParams.get('reason')).toBe('noEffect');
+  expect(url?.searchParams.get('site')).toBe('https://github.com/');
+});
+
+test('页面正常变浅时显示已应用，不出现报告入口', async ({ context, serviceWorker, extensionId }) => {
   void serviceWorker;
   const page = await context.newPage();
   await openPopup(page, extensionId);
 
-  await page.click('#feedback-toggle');
-  expect(await page.evaluate(() => (document.getElementById('feedback-send') as HTMLButtonElement).disabled)).toBe(true);
-
-  await page.fill('#feedback-text', '某站点仍是深色');
-  expect(await page.evaluate(() => (document.getElementById('feedback-send') as HTMLButtonElement).disabled)).toBe(false);
-
-  await page.click('#feedback-send');
-  const mailto = await page.evaluate(() => (window as unknown as { __mailto: string | null }).__mailto);
-  const decoded = decodeURIComponent(mailto ?? '');
-  expect(decoded).toContain('mailto:support@emmmm.dev');
-  expect(decoded).toMatch(/subject=\[Always Light Mode v[\d.]+\] Feedback - https:\/\/github\.com\//);
-  expect(decoded).toContain('body=某站点仍是深色');
+  expect(await page.textContent('#label-site')).toBe('Light mode applied');
+  expect(await page.isVisible('#report-site')).toBe(false);
 });
 
-test('页面异常入口：底部展开后一键关闭本站、强制刷新并聚焦反馈', async ({ context, serviceWorker, extensionId }) => {
+test('页面异常入口：底部展开后一键关闭本站、强制刷新，再引导报告问题', async ({ context, serviceWorker, extensionId }) => {
   const page = await context.newPage();
   await openPopup(page, extensionId);
 
@@ -102,6 +130,11 @@ test('页面异常入口：底部展开后一键关闭本站、强制刷新并�
   expect(await page.evaluate(() => (window as unknown as { __reloaded: number[] }).__reloaded)).toEqual([999]);
   expect(await readState(page)).toMatchObject({ siteChecked: false });
   expect(await page.isVisible('#turn-off-site')).toBe(false);
-  expect(await page.textContent('#label-feedback')).toBe('Email feedback');
-  expect(await page.evaluate(() => document.activeElement?.id)).toBe('feedback-text');
+  expect(await page.textContent('#label-feedback')).toBe('Send feedback');
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('report-problem');
+
+  await page.click('#report-problem');
+  const url = await openedUrl(page);
+  expect(url?.searchParams.get('reason')).toBe('broke');
+  expect(url?.searchParams.get('site')).toBe('https://github.com/');
 });
