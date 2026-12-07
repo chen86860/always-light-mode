@@ -3,5 +3,13 @@
   "name": "always-light-mode-website",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-03",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  // 反馈表单（/api/feedback）经 Email Service 发信；发件域名 emmmm.dev 需在 Email Service 中完成接入
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["feedback@emmmm.dev"] }],
+  "vars": {
+    // Turnstile 公开 site key；下面是 Cloudflare 官方测试 key（总是通过），上线前换成正式 key
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA"
+  }
+  // secrets（wrangler secret put）：TURNSTILE_SECRET_KEY、FEEDBACK_TO（收件地址，需为已验证的目标地址）
+  // 本地开发写在 .dev.vars
 }
