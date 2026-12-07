@@ -23,17 +23,13 @@
     "message": "Este site está excluído",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteNoLight": {
+    "message": "Este site não tem versão clara",
+    "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"
+  },
   "feedback": {
-    "message": "Feedback por e-mail",
-    "description": "Popup: feedback section toggle"
-  },
-  "feedbackPlaceholder": {
-    "message": "Descreva o problema…",
-    "description": "Popup: feedback textarea placeholder"
-  },
-  "feedbackSend": {
-    "message": "Enviar",
-    "description": "Popup: feedback send button"
+    "message": "Enviar feedback",
+    "description": "Popup: footer entry that opens the feedback page on the website"
   },
   "sponsor": {
     "message": "Apoiar",
@@ -47,8 +43,12 @@
     "message": "Desativar neste site",
     "description": "Popup: button in the problem panel that turns the extension off for the current site and reloads it"
   },
-  "siteBrokenFeedback": {
-    "message": "Desativado neste site. O que deu errado? Um comentário rápido nos ajuda a corrigir.",
-    "description": "Popup: feedback placeholder shown after turning the current site off because it looked broken"
+  "reportSite": {
+    "message": "Informar este site",
+    "description": "Popup: button under the site row, shown when the site has no light version; opens the feedback page"
+  },
+  "reportProblem": {
+    "message": "Informar o problema",
+    "description": "Popup: button in the problem panel that opens the feedback page for the current site"
   }
 }

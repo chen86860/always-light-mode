@@ -9,6 +9,7 @@ import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { setupWebdockFix, teardownWebdockFix } from './utils/sites/webdock';
 import { lightModeEnabledStorage, disabledSitesStorage } from './utils/storage';
 import { isInjectableDocument } from './utils/document-type';
+import { isPageStillDark } from './utils/page-tone';
 
 /** 通知 MAIN world 补丁启停，见 inject.content.ts */
 export const STATE_EVENTS = { enable: '__almEnable', disable: '__almDisable' } as const;
@@ -24,17 +25,18 @@ export default defineContentScript({
   main() {
     // popup 用 ping 探测本页是否已注入脚本（未注入且需要启用时才刷新页面）。
     // 注册在最前面：即使本页不做任何改写，也要应答，避免 popup 白刷新一次。
+    // alm-status：popup 询问改写后页面是否仍是深色（站点没有浅色版本时如实提示）
+    let active = false;
     browser.runtime.onMessage.addListener(
-      (message: unknown, _sender: unknown, sendResponse: (response: string) => void) => {
+      (message: unknown, _sender: unknown, sendResponse: (response: unknown) => void) => {
         if (message === 'alm-ping') sendResponse('alm-pong');
+        if (message === 'alm-status') sendResponse({ stillDark: active && isPageStillDark() });
       },
     );
 
     // XML/SVG/RSS 等由浏览器内置的 XML 查看器渲染，文档树就是用户看到的内容，
     // 注入 <style>、改写属性都会直接污染显示（且这类文档不吃 color-scheme）
     if (!isInjectableDocument()) return;
-
-    let active = false;
 
     const enable = () => {
       if (active) return;

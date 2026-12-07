@@ -23,17 +23,13 @@
     "message": "このサイトは除外されています",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteNoLight": {
+    "message": "このサイトにはライト版がありません",
+    "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"
+  },
   "feedback": {
-    "message": "メールでフィードバック",
-    "description": "Popup: feedback section toggle"
-  },
-  "feedbackPlaceholder": {
-    "message": "問題を説明してください…",
-    "description": "Popup: feedback textarea placeholder"
-  },
-  "feedbackSend": {
-    "message": "送信",
-    "description": "Popup: feedback send button"
+    "message": "フィードバックを送る",
+    "description": "Popup: footer entry that opens the feedback page on the website"
   },
   "sponsor": {
     "message": "支援する",
@@ -47,8 +43,12 @@
     "message": "このサイトでオフにする",
     "description": "Popup: button in the problem panel that turns the extension off for the current site and reloads it"
   },
-  "siteBrokenFeedback": {
-    "message": "このサイトでオフにしました。何が起きたか一言教えてください。修正に役立てます。",
-    "description": "Popup: feedback placeholder shown after turning the current site off because it looked broken"
+  "reportSite": {
+    "message": "このサイトを報告",
+    "description": "Popup: button under the site row, shown when the site has no light version; opens the feedback page"
+  },
+  "reportProblem": {
+    "message": "問題を報告",
+    "description": "Popup: button in the problem panel that opens the feedback page for the current site"
   }
 }
