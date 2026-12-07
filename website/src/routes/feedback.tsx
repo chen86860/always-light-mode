@@ -39,8 +39,9 @@ function FeedbackRoute() {
 
   return (
     <FeedbackPage
-      // 用户还在用插件：问题标题换掉"为什么卸载"；从 popup 来的不需要再提示 popup 入口
-      copy={{ ...copy, reasonLabel: copy.pageReasonLabel, hints: { noEffect: copy.hints.noEffect } }}
+      // 用户还在用插件：问题标题换掉"为什么卸载"；不显示原因提示——
+      // popup 已经说明过"没有浅色版本"并带上了网址，提示只会把发送按钮挤出首屏
+      copy={{ ...copy, reasonLabel: copy.pageReasonLabel, hints: {} }}
       locale={locale}
       intro={{ eyebrow: copy.pageEyebrow, title: copy.pageTitle, body: copy.pageIntro }}
       actions={

@@ -160,20 +160,23 @@
   .feedback-page { @apply relative isolate min-h-dvh overflow-hidden; background: linear-gradient(to bottom, color-mix(in srgb, var(--brand) 9%, #ffffff), #ffffff 36rem); }
   .feedback-sun { @apply -right-56 -top-48 size-[28rem] opacity-70 md:-right-40 md:-top-56 md:size-[40rem]; transition: transform 1.2s var(--ease-out), opacity 1.2s var(--ease-out); }
   .feedback-page[data-sent] .feedback-sun { @apply opacity-100; transform: translateY(2.5rem) scale(1.08); }
-  .feedback-header { @apply relative flex items-center justify-between gap-4 py-6; }
-  .feedback-layout { @apply grid gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24 lg:pb-24 lg:pt-16; }
-  .feedback-intro { @apply max-w-md self-start lg:sticky lg:top-12; }
-  .feedback-intro h1 { @apply mt-6 text-4xl font-semibold tracking-tight md:text-6xl; }
-  .feedback-intro > p:not(.eyebrow) { @apply mt-6 text-lg text-muted-foreground; }
+  .feedback-header { @apply relative flex items-center justify-between gap-4 py-5; }
+  .feedback-layout { @apply grid gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24 lg:pb-24 lg:pt-6; }
+  .feedback-intro { @apply max-w-xl self-start lg:sticky lg:top-12; }
+  .feedback-intro h1 { @apply mt-5 text-4xl font-semibold tracking-tight whitespace-pre-line md:text-6xl; }
+  .feedback-intro > p:not(.eyebrow) { @apply mt-6 max-w-md text-lg text-muted-foreground; }
   .feedback-intro > .feedback-intro-note { @apply mt-8 flex items-start gap-3 text-base; }
   .feedback-intro-note svg { @apply mt-1 size-4 shrink-0; }
-  .feedback-form { @apply rounded-2xl border border-black/10 bg-white p-6 md:p-8; box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.45)); }
-  .feedback-reason { @apply flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-4 text-base font-normal transition-colors duration-300 hover:border-foreground/40 has-[[data-checked]]:border-foreground; }
+  .feedback-form { @apply rounded-2xl border border-black/10 bg-white p-5 md:p-6; box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.45)); }
+  .feedback-reasons { @apply grid gap-2.5 sm:grid-cols-2; }
+  /* 选项为奇数时最后一项占满一行，不留半行空位 */
+  .feedback-reason:last-child:nth-child(odd) { @apply sm:col-span-2; }
+  .feedback-reason { @apply flex cursor-pointer items-center gap-3 rounded-lg border bg-white px-4 py-3 text-base font-normal transition-colors duration-300 hover:border-foreground/40 has-[[data-checked]]:border-foreground; }
   .feedback-reason:has([data-checked]) { background: color-mix(in srgb, var(--brand) 8%, #ffffff); }
-  .feedback-hint { @apply rounded-lg p-4 text-base; background: color-mix(in srgb, var(--brand) 10%, #ffffff); }
+  .feedback-hint { @apply rounded-lg px-4 py-3 text-sm; background: color-mix(in srgb, var(--brand) 10%, #ffffff); }
   .feedback-note { @apply text-sm text-muted-foreground; }
   .feedback-error { @apply text-sm font-medium underline decoration-brand decoration-2 underline-offset-4; }
-  .feedback-input { @apply min-h-12 rounded-lg border bg-white px-4 py-3 text-base md:text-base; }
+  .feedback-input { @apply min-h-11 rounded-lg border bg-white px-4 py-3 text-base md:text-base; }
   .feedback-status { @apply rounded-lg border border-foreground/20 bg-white p-4 text-base; }
   /* Turnstile 平时不可见也不占位；需要交互时才连同提示一起出现 */
   .feedback-check { @apply w-full; }

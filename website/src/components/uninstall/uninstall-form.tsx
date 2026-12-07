@@ -94,10 +94,10 @@ export default function UninstallForm({
 
   return (
     <form className="feedback-form" onSubmit={send} noValidate aria-labelledby="reason-label" aria-busy={busy || undefined}>
-      <FieldGroup className="gap-8">
-        <FieldSet className="gap-4" data-invalid={reasonInvalid || undefined}>
-          <FieldLegend id="reason-label" className="mb-0 text-base font-semibold">{copy.reasonLabel}</FieldLegend>
-          <RadioGroup value={reason ?? ''} onValueChange={(value) => setReason(value as Reason)} className="gap-3" aria-labelledby="reason-label" aria-invalid={reasonInvalid || undefined} aria-describedby={reasonInvalid ? 'reason-error' : undefined}>
+      <FieldGroup className="gap-6">
+        <FieldSet className="gap-3" data-invalid={reasonInvalid || undefined}>
+          <FieldLegend id="reason-label" className="mb-3 text-base font-semibold">{copy.reasonLabel}</FieldLegend>
+          <RadioGroup value={reason ?? ''} onValueChange={(value) => setReason(value as Reason)} className="feedback-reasons" aria-labelledby="reason-label" aria-invalid={reasonInvalid || undefined} aria-describedby={reasonInvalid ? 'reason-error' : undefined}>
             {reasons.map((key) => (
               <Label key={key} htmlFor={`reason-${key}`} className="feedback-reason">
                 <RadioGroupItem id={`reason-${key}`} value={key} />{copy.reasons[key]}
@@ -108,24 +108,26 @@ export default function UninstallForm({
           {hint && <p className="feedback-hint">{hint}</p>}
         </FieldSet>
 
-        <Field className="gap-3">
+        <Field className="gap-2.5">
           <FieldLabel className="text-base font-medium" htmlFor="site">{copy.siteLabel}</FieldLabel>
           <Input id="site" name="site" inputMode="url" autoComplete="url" maxLength={LIMITS.site} value={site} onChange={(e) => setSite(e.target.value)} placeholder={copy.sitePlaceholder} className="feedback-input bg-background px-4 py-3 text-base md:text-base" />
         </Field>
 
-        <Field className="gap-3">
-          <FieldLabel className="text-base font-medium" htmlFor="details">{copy.detailsLabel}</FieldLabel>
-          <Textarea id="details" name="details" rows={4} maxLength={LIMITS.details} value={details} onChange={(e) => setDetails(e.target.value)} className="feedback-input min-h-32 resize-y bg-background px-4 py-3 text-base md:text-base" aria-describedby="details-count" />
-          <p id="details-count" className="text-right text-xs text-muted-foreground tabular-nums">{details.length} / {LIMITS.details}</p>
+        <Field className="gap-2.5">
+          <div className="flex items-baseline justify-between gap-4">
+            <FieldLabel className="text-base font-medium" htmlFor="details">{copy.detailsLabel}</FieldLabel>
+            <span id="details-count" className="text-xs text-muted-foreground tabular-nums">{details.length} / {LIMITS.details}</span>
+          </div>
+          <Textarea id="details" name="details" rows={3} maxLength={LIMITS.details} value={details} onChange={(e) => setDetails(e.target.value)} className="feedback-input min-h-24 resize-y bg-background px-4 py-3 text-base md:text-base" aria-describedby="details-count" />
         </Field>
 
-        <Field className="gap-3" data-invalid={emailInvalid || undefined}>
+        <Field className="gap-2.5" data-invalid={emailInvalid || undefined}>
           <FieldLabel className="text-base font-medium" htmlFor="email">{copy.emailLabel}</FieldLabel>
           <Input id="email" name="email" type="email" autoComplete="email" maxLength={LIMITS.email} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-invalid={emailInvalid || undefined} aria-describedby="email-hint" className="feedback-input bg-background px-4 py-3 text-base md:text-base" />
           <FieldDescription id="email-hint">{emailInvalid ? <span role="alert" className="feedback-error">{copy.emailError}</span> : copy.emailHint}</FieldDescription>
         </Field>
 
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-start gap-3">
           {/* 平时不占位；只有需要人机交互时 Turnstile 才在这里出现 */}
           <div className="feedback-check" data-visible={needsCheck || undefined}>
             {needsCheck && <p role="status" className="feedback-check-hint"><ShieldCheck className="size-4 shrink-0" aria-hidden="true" />{copy.captchaError}</p>}
