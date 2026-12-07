@@ -1,21 +1,31 @@
-import { useState, type SubmitEvent } from 'react';
-import { Check, LoaderCircle, Send } from 'lucide-react';
+import { useRef, useState, type SubmitEvent } from 'react';
+import { LoaderCircle, Send, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSet, FieldLegend } from '@/components/ui/field';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
-import { TurnstileWidget } from '@/components/turnstile-widget';
+import { TurnstileWidget, type TurnstileHandle } from '@/components/turnstile-widget';
 import { SUPPORT_EMAIL } from '@/lib/feedback-email';
 import { LIMITS, REASONS, type FeedbackSource, type Reason } from '@/lib/feedback';
 import type { UninstallCopy } from './copy';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'verifying' | 'sending' | 'error';
 
-/** 卸载页与 /feedback 页共用：提交到 /api/feedback，Turnstile 防刷，邮箱选填以便回复 */
+/** 发送成功后交给页面展示的回执 */
+export interface SentFeedback {
+  reason: Reason;
+  site: string;
+  email: string;
+}
+
+/**
+ * 卸载页与 /feedback 页共用：提交到 /api/feedback。
+ * Turnstile 是隐式的：点发送时才校验，只有被判可疑时才出现需要点一下的组件。
+ */
 export default function UninstallForm({
   copy,
   locale,
@@ -25,6 +35,7 @@ export default function UninstallForm({
   reasons = REASONS,
   initialReason,
   initialSite = '',
+  onSent,
 }: {
   copy: UninstallCopy;
   locale: string;
@@ -34,60 +45,55 @@ export default function UninstallForm({
   reasons?: readonly Reason[];
   initialReason?: Reason;
   initialSite?: string;
+  onSent: (sent: SentFeedback) => void;
 }) {
   const [reason, setReason] = useState<Reason | null>(initialReason ?? null);
   const [site, setSite] = useState(initialSite);
   const [details, setDetails] = useState('');
   const [email, setEmail] = useState('');
-  const [token, setToken] = useState<string | null>(null);
-  const [captchaKey, setCaptchaKey] = useState(0);
   const [status, setStatus] = useState<Status>('idle');
+  const [needsCheck, setNeedsCheck] = useState(false);
   const [attempted, setAttempted] = useState(false);
+  const turnstile = useRef<TurnstileHandle>(null);
 
+  const trimmedEmail = email.trim();
   const reasonInvalid = attempted && !reason;
-  const emailInvalid = attempted && email.trim() !== '' && !EMAIL_RE.test(email.trim());
-  const captchaMissing = attempted && !token;
+  const emailInvalid = attempted && trimmedEmail !== '' && !EMAIL_RE.test(trimmedEmail);
+  const busy = status === 'verifying' || status === 'sending';
   const hint = reason ? copy.hints[reason] : undefined;
 
   const send = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy) return;
     setAttempted(true);
     const form = event.currentTarget;
     if (!reason) {
       form.querySelector<HTMLElement>('[role="radio"]')?.focus();
       return;
     }
-    if (email.trim() && !EMAIL_RE.test(email.trim())) {
+    if (trimmedEmail && !EMAIL_RE.test(trimmedEmail)) {
       form.querySelector<HTMLElement>('#email')?.focus();
       return;
     }
-    if (!token) return;
 
-    setStatus('sending');
     try {
+      setStatus('verifying');
+      const token = await turnstile.current!.execute();
+      setStatus('sending');
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ source, reason, site, details, email, version, lang: locale, token }),
+        body: JSON.stringify({ source, reason, site, details, email: trimmedEmail, version, lang: locale, token }),
       });
-      setStatus(res.ok ? 'sent' : 'error');
+      if (!res.ok) throw new Error(`feedback ${res.status}`);
+      onSent({ reason, site: site.trim(), email: trimmedEmail });
     } catch {
       setStatus('error');
     }
-    // token 只能用一次：无论成败都换一个新的挑战，失败后可直接重试
-    setCaptchaKey((key) => key + 1);
   };
 
-  if (status === 'sent') {
-    return (
-      <div className="feedback-form">
-        <p role="status" className="feedback-status"><Check className="mb-2 size-5" aria-hidden="true" />{copy.sent}</p>
-      </div>
-    );
-  }
-
   return (
-    <form className="feedback-form" onSubmit={send} noValidate aria-labelledby="reason-label">
+    <form className="feedback-form" onSubmit={send} noValidate aria-labelledby="reason-label" aria-busy={busy || undefined}>
       <FieldGroup className="gap-8">
         <FieldSet className="gap-4" data-invalid={reasonInvalid || undefined}>
           <FieldLegend id="reason-label" className="mb-0 text-base font-semibold">{copy.reasonLabel}</FieldLegend>
@@ -120,13 +126,14 @@ export default function UninstallForm({
         </Field>
 
         <div className="flex flex-col items-start gap-4">
-          <div className="w-full">
-            <TurnstileWidget siteKey={turnstileSiteKey} language={locale} resetKey={captchaKey} onToken={setToken} />
-            {captchaMissing && <p role="alert" className="feedback-error mt-2">{copy.captchaError}</p>}
+          {/* 平时不占位；只有需要人机交互时 Turnstile 才在这里出现 */}
+          <div className="feedback-check" data-visible={needsCheck || undefined}>
+            {needsCheck && <p role="status" className="feedback-check-hint"><ShieldCheck className="size-4 shrink-0" aria-hidden="true" />{copy.captchaError}</p>}
+            <TurnstileWidget ref={turnstile} siteKey={turnstileSiteKey} language={locale} onInteractive={setNeedsCheck} />
           </div>
-          <Button type="submit" size="lg" disabled={status === 'sending'} className="w-full whitespace-normal sm:w-auto">
-            {status === 'sending' ? <LoaderCircle data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : <Send data-icon="inline-start" aria-hidden="true" />}
-            {status === 'sending' ? copy.sending : copy.submit}
+          <Button type="submit" size="lg" disabled={busy} className="w-full whitespace-normal sm:w-auto">
+            {busy ? <LoaderCircle data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : <Send data-icon="inline-start" aria-hidden="true" />}
+            {busy ? copy.sending : copy.submit}
           </Button>
           {status === 'error' && (
             <p role="alert" className="feedback-status">{copy.sendError} <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-4">{SUPPORT_EMAIL}</a></p>

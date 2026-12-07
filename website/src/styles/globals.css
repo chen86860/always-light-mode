@@ -60,10 +60,10 @@
 @layer components {
   .shell { @apply mx-auto w-full max-w-7xl px-6 lg:px-12; }
   .skip-link { @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-lg bg-primary px-4 py-3 text-base text-primary-foreground focus:translate-y-0; }
-  .site-header { @apply fixed inset-x-0 top-4 z-20 mx-auto w-full max-w-3xl px-4; }
+  .site-header { @apply fixed inset-x-0 top-4 z-20 mx-auto w-full max-w-[52rem] px-4; }
   .navigation-surface { @apply flex items-center justify-between gap-4 rounded-full border border-black/5 bg-white py-1.5 pl-4 pr-1.5 backdrop-blur-xl; box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.35); }
   .main-navigation { @apply hidden items-center gap-1 md:flex; }
-  .main-navigation .nav-link { @apply rounded-full px-3 py-2; }
+  .main-navigation .nav-link { @apply rounded-full px-3 py-2 whitespace-nowrap; }
   .main-navigation .nav-link[aria-current] { @apply bg-black/5 text-foreground; }
   .landing-page section[id], .landing-page article[id], .landing-page details[id] { @apply scroll-mt-24; }
   .brand-mark { @apply inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight; }
@@ -134,6 +134,11 @@
   .controls-screenshot { @apply overflow-hidden rounded-2xl; }
   .controls-screenshot img { @apply h-auto w-full; }
   .questions-layout { @apply grid gap-10 border-t lg:grid-cols-3 lg:gap-16; }
+  .questions-feedback { @apply mt-6 max-w-xs text-base text-muted-foreground; }
+  .feedback-cta { @apply mt-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white py-2.5 pl-4 pr-3.5 text-sm font-medium transition-[background-color,border-color,translate] duration-300 hover:border-brand active:translate-y-px; background: color-mix(in srgb, var(--brand) 8%, #ffffff); }
+  .feedback-cta svg { @apply size-4 shrink-0; }
+  .feedback-cta svg:last-child { @apply transition-transform duration-300; }
+  .feedback-cta:hover svg:last-child { @apply translate-x-0.5; }
   .questions-list { @apply border-t lg:col-span-2; }
   .questions-list details { @apply border-b; }
   .questions-list summary { @apply flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden; }
@@ -149,18 +154,41 @@
   .site-footer { @apply flex flex-wrap items-center justify-between gap-6 pb-8 pt-8; }
   .site-footer nav { @apply flex gap-6; }
   .site-footer > p { @apply text-sm text-muted-foreground; }
-  .feedback-header { @apply flex items-center justify-between gap-4 py-6; }
-  .feedback-layout { @apply grid gap-12 pb-16 pt-8 lg:grid-cols-2 lg:gap-24 lg:pb-24 lg:pt-16; }
-  .feedback-intro { @apply max-w-md; }
-  .feedback-intro h1 { @apply mt-6 text-4xl font-semibold tracking-tight md:text-5xl; }
+  /* 反馈页（卸载页 / /feedback）：与首页同一套暖色顶带和太阳 */
+  .eyebrow { @apply inline-flex items-center gap-2 text-sm font-medium text-brand-ink; }
+  .brand-dot { @apply size-2 rounded-full bg-brand; }
+  .feedback-page { @apply relative isolate min-h-dvh overflow-hidden; background: linear-gradient(to bottom, color-mix(in srgb, var(--brand) 9%, #ffffff), #ffffff 36rem); }
+  .feedback-sun { @apply -right-56 -top-48 size-[28rem] opacity-70 md:-right-40 md:-top-56 md:size-[40rem]; transition: transform 1.2s var(--ease-out), opacity 1.2s var(--ease-out); }
+  .feedback-page[data-sent] .feedback-sun { @apply opacity-100; transform: translateY(2.5rem) scale(1.08); }
+  .feedback-header { @apply relative flex items-center justify-between gap-4 py-6; }
+  .feedback-layout { @apply grid gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24 lg:pb-24 lg:pt-16; }
+  .feedback-intro { @apply max-w-md self-start lg:sticky lg:top-12; }
+  .feedback-intro h1 { @apply mt-6 text-4xl font-semibold tracking-tight md:text-6xl; }
   .feedback-intro > p:not(.eyebrow) { @apply mt-6 text-lg text-muted-foreground; }
-  .feedback-form { @apply rounded-2xl bg-muted p-6 md:p-8; }
-  .feedback-reason { @apply flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-4 text-base font-normal transition-colors duration-300 hover:border-foreground/40 has-[[data-checked]]:border-foreground has-[[data-checked]]:bg-background; }
+  .feedback-intro > .feedback-intro-note { @apply mt-8 flex items-start gap-3 text-base; }
+  .feedback-intro-note svg { @apply mt-1 size-4 shrink-0; }
+  .feedback-form { @apply rounded-2xl border border-black/10 bg-white p-6 md:p-8; box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.45)); }
+  .feedback-reason { @apply flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-4 text-base font-normal transition-colors duration-300 hover:border-foreground/40 has-[[data-checked]]:border-foreground; }
+  .feedback-reason:has([data-checked]) { background: color-mix(in srgb, var(--brand) 8%, #ffffff); }
   .feedback-hint { @apply rounded-lg p-4 text-base; background: color-mix(in srgb, var(--brand) 10%, #ffffff); }
   .feedback-note { @apply text-sm text-muted-foreground; }
   .feedback-error { @apply text-sm font-medium underline decoration-brand decoration-2 underline-offset-4; }
   .feedback-input { @apply min-h-12 rounded-lg border bg-white px-4 py-3 text-base md:text-base; }
   .feedback-status { @apply rounded-lg border border-foreground/20 bg-white p-4 text-base; }
+  /* Turnstile 平时不可见也不占位；需要交互时才连同提示一起出现 */
+  .feedback-check { @apply w-full; }
+  .feedback-check[data-visible] { @apply rounded-lg border p-4; background: color-mix(in srgb, var(--brand) 6%, #ffffff); }
+  .feedback-check-hint { @apply mb-3 flex items-center gap-2 text-sm font-medium; }
+
+  /* 发送成功：居中致谢 + 回执，太阳升起 */
+  .feedback-success { @apply relative mx-auto flex max-w-2xl flex-col items-center pb-24 pt-16 text-center md:pt-28; }
+  .feedback-success h1 { @apply mt-6 text-6xl font-semibold tracking-tight md:text-8xl; }
+  .feedback-success-body { @apply mt-8 max-w-lg text-lg text-muted-foreground md:text-xl; }
+  .feedback-receipt { @apply mt-12 w-full max-w-md overflow-hidden rounded-2xl border border-black/10 bg-white pt-1 text-left; background-image: linear-gradient(var(--brand), var(--brand)); background-size: 100% 4px; background-repeat: no-repeat; box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.45)); }
+  .feedback-receipt > div { @apply grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-dashed px-5 py-4 last:border-b-0; }
+  .feedback-receipt dt { @apply text-sm text-muted-foreground; }
+  .feedback-receipt dd { @apply text-sm font-medium break-words; }
+  .feedback-success-actions { @apply mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4; }
   .not-found { @apply mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-8 px-6 py-16; }
 }
 
@@ -174,6 +202,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sun-rays, .hero-highlight::after { animation: none; }
+  .feedback-sun { transition: none; }
   .site-mock-light { transition: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity !important; }

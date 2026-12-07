@@ -28,6 +28,14 @@ export interface UninstallCopy {
   pageTitle: string;
   pageReasonLabel: string;
   pageIntro: string;
+  /** 发送成功页；successReply 里的 {email} 替换为用户填写的邮箱 */
+  successEyebrow: string;
+  successTitle: string;
+  successBody: string;
+  successReply: string;
+  receiptReason: string;
+  receiptSite: string;
+  receiptReply: string;
   reinstall: string;
 }
 
@@ -68,6 +76,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Report a problem",
     pageReasonLabel: "What's the problem?",
     pageIntro: "Tell us which site and what went wrong. Every report is read by the developer.",
+    successEyebrow: "Feedback received",
+    successTitle: "Thank you.",
+    successBody: "Every message is read by the developer, and reports like yours decide which sites get fixed next.",
+    successReply: "We'll reply to {email} as soon as we can.",
+    receiptReason: "Reason",
+    receiptSite: "Website",
+    receiptReply: "Reply to",
     reinstall: 'Changed your mind? Reinstall',
   },
   zh: {
@@ -104,6 +119,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "报告问题",
     pageReasonLabel: "遇到了什么问题？",
     pageIntro: "告诉我们是哪个网站、出了什么问题。每一条反馈开发者都会看。",
+    successEyebrow: "反馈已收到",
+    successTitle: "谢谢你。",
+    successBody: "每一条反馈开发者都会看，像你这样的报告，决定了下一个修复哪个网站。",
+    successReply: "我们会尽快回复到 {email}。",
+    receiptReason: "原因",
+    receiptSite: "网站",
+    receiptReply: "回复邮箱",
     reinstall: '改变主意了？重新安装',
   },
   fr: {
@@ -142,6 +164,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Signaler un problème",
     pageReasonLabel: "Quel est le problème ?",
     pageIntro: "Dites-nous quel site et ce qui ne va pas. Chaque signalement est lu par le développeur.",
+    successEyebrow: "Avis reçu",
+    successTitle: "Merci.",
+    successBody: "Chaque message est lu par le développeur, et ce sont des signalements comme le vôtre qui décident des prochains sites corrigés.",
+    successReply: "Nous vous répondrons à {email} dès que possible.",
+    receiptReason: "Raison",
+    receiptSite: "Site web",
+    receiptReply: "Réponse à",
     reinstall: "Vous avez changé d'avis ? Réinstaller",
   },
   de: {
@@ -180,6 +209,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Problem melden",
     pageReasonLabel: "Was ist das Problem?",
     pageIntro: "Sagen Sie uns, welche Website und was nicht stimmt. Jede Meldung wird vom Entwickler gelesen.",
+    successEyebrow: "Feedback erhalten",
+    successTitle: "Danke.",
+    successBody: "Jede Nachricht wird vom Entwickler gelesen. Meldungen wie Ihre entscheiden, welche Websites als Nächstes korrigiert werden.",
+    successReply: "Wir antworten Ihnen so bald wie möglich an {email}.",
+    receiptReason: "Grund",
+    receiptSite: "Website",
+    receiptReply: "Antwort an",
     reinstall: 'Umentschieden? Neu installieren',
   },
   es: {
@@ -218,6 +254,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Informar de un problema",
     pageReasonLabel: "¿Cuál es el problema?",
     pageIntro: "Dinos qué sitio y qué falla. El desarrollador lee cada informe.",
+    successEyebrow: "Comentarios recibidos",
+    successTitle: "Gracias.",
+    successBody: "El desarrollador lee cada mensaje, y los informes como el tuyo deciden qué sitios se arreglan primero.",
+    successReply: "Te responderemos a {email} lo antes posible.",
+    receiptReason: "Motivo",
+    receiptSite: "Sitio web",
+    receiptReply: "Responder a",
     reinstall: '¿Cambiaste de opinión? Reinstalar',
   },
   it: {
@@ -256,6 +299,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Segnala un problema",
     pageReasonLabel: "Qual è il problema?",
     pageIntro: "Dicci quale sito e cosa non va. Lo sviluppatore legge ogni segnalazione.",
+    successEyebrow: "Feedback ricevuto",
+    successTitle: "Grazie.",
+    successBody: "Lo sviluppatore legge ogni messaggio, e sono segnalazioni come la tua a decidere quali siti sistemare per primi.",
+    successReply: "Ti risponderemo a {email} il prima possibile.",
+    receiptReason: "Motivo",
+    receiptSite: "Sito web",
+    receiptReply: "Risposta a",
     reinstall: 'Hai cambiato idea? Reinstalla',
   },
   ja: {
@@ -293,6 +343,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "問題を報告",
     pageReasonLabel: "どんな問題ですか？",
     pageIntro: "どのサイトで何が起きたか教えてください。すべての報告に開発者が目を通します。",
+    successEyebrow: "フィードバックを受け取りました",
+    successTitle: "ありがとうございます。",
+    successBody: "すべてのメッセージに開発者が目を通します。あなたのような報告が、次に対応するサイトを決めています。",
+    successReply: "できるだけ早く {email} にご返信します。",
+    receiptReason: "理由",
+    receiptSite: "サイト",
+    receiptReply: "返信先",
     reinstall: '気が変わりましたか？再インストール',
   },
   ko: {
@@ -330,6 +387,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "문제 신고",
     pageReasonLabel: "어떤 문제인가요?",
     pageIntro: "어떤 사이트에서 무엇이 문제인지 알려 주세요. 모든 신고를 개발자가 직접 읽습니다.",
+    successEyebrow: "피드백을 받았습니다",
+    successTitle: "감사합니다.",
+    successBody: "모든 메시지를 개발자가 직접 읽습니다. 이런 신고가 다음에 고칠 사이트를 정합니다.",
+    successReply: "최대한 빨리 {email}(으)로 답장드리겠습니다.",
+    receiptReason: "이유",
+    receiptSite: "웹사이트",
+    receiptReply: "답장 받을 주소",
     reinstall: '마음이 바뀌셨나요? 다시 설치',
   },
   pt: {
@@ -368,6 +432,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Informar um problema",
     pageReasonLabel: "Qual é o problema?",
     pageIntro: "Diga qual site e o que deu errado. O desenvolvedor lê cada relato.",
+    successEyebrow: "Feedback recebido",
+    successTitle: "Obrigado.",
+    successBody: "O desenvolvedor lê cada mensagem, e relatos como o seu decidem quais sites serão corrigidos primeiro.",
+    successReply: "Responderemos para {email} assim que possível.",
+    receiptReason: "Motivo",
+    receiptSite: "Site",
+    receiptReply: "Responder para",
     reinstall: 'Mudou de ideia? Reinstalar',
   },
   ru: {
@@ -406,6 +477,13 @@ const COPY: Record<string, UninstallCopy> = {
     pageTitle: "Сообщить о проблеме",
     pageReasonLabel: "В чём проблема?",
     pageIntro: "Расскажите, на каком сайте и что пошло не так. Разработчик читает каждое сообщение.",
+    successEyebrow: "Отзыв получен",
+    successTitle: "Спасибо.",
+    successBody: "Разработчик читает каждое сообщение, и именно такие отчёты решают, какие сайты исправить следующими.",
+    successReply: "Мы ответим на {email} как можно скорее.",
+    receiptReason: "Причина",
+    receiptSite: "Сайт",
+    receiptReply: "Ответ на",
     reinstall: 'Передумали? Установить снова',
   },
 };

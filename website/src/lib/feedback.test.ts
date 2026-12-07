@@ -64,4 +64,12 @@ describe('反馈邮件内容', () => {
     expect(subject).toBe('[Always Light Mode] Uninstall feedback - broke - example.com');
     expect(text).toContain('Reply to: (not provided)');
   });
+
+  it('官网首页进入的反馈标为 Feedback，来源记为 website', () => {
+    const result = parseFeedback({ ...base, reason: 'other', source: 'website' });
+    if (!result.ok) throw new Error(result.error);
+    const { subject, text } = formatFeedbackEmail(result.data);
+    expect(subject).toBe('[Always Light Mode] Feedback - other');
+    expect(text).toContain('Source: website');
+  });
 });
