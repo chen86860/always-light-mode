@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowLeft, Mail } from 'lucide-react';
-import { BrandMark } from '@/components/brand-mark';
+import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { ChromeMark } from '@/components/chrome-mark';
+import { Button } from '@/components/ui/button';
 import { resolveCopy } from '@/components/uninstall/copy';
-import UninstallForm from '@/components/uninstall/uninstall-form';
+import { FeedbackPage } from '@/components/uninstall/feedback-page';
 import { getFeedbackConfig } from '@/lib/feedback-config';
 
 export const Route = createFileRoute('/uninstall')({
@@ -24,31 +25,24 @@ function UninstallPage() {
   const { locale, copy } = resolveCopy(lang);
 
   return (
-    <div lang={locale} className="min-h-dvh">
-      <header className="shell feedback-header">
-        <BrandMark />
-        <a href="/" className="text-link"><ArrowLeft className="size-4" aria-hidden="true" />{copy.back}</a>
-      </header>
-
-      <main id="main-content" tabIndex={-1} className="shell feedback-layout">
-        <div className="feedback-intro">
-          <p className="eyebrow"><span className="brand-dot" />{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
-          <p>{copy.intro}</p>
-          <div className="mt-8 flex items-start gap-3"><Mail className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" /><p className="text-base text-muted-foreground">{copy.emailNote}</p></div>
-          <p className="mt-8">
-          <a
-            href={CHROME_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link"
-          >
-            {copy.reinstall}
-          </a>
-          </p>
-        </div>
-        <UninstallForm copy={copy} locale={locale} version={v} source="uninstall" turnstileSiteKey={turnstileSiteKey} />
-      </main>
-    </div>
+    <FeedbackPage
+      copy={copy}
+      locale={locale}
+      intro={{ eyebrow: copy.eyebrow, title: copy.title, body: copy.intro }}
+      aside={
+        <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-10">
+          <RotateCcw aria-hidden="true" />{copy.reinstall}
+        </a>
+      }
+      actions={
+        <>
+          <Button size="lg" className="rounded-full bg-brand-strong px-5 text-white hover:bg-brand-strong/90 [&_svg]:size-4" nativeButton={false} render={<a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" />}>
+            <ChromeMark data-icon="inline-start" />{copy.reinstall}
+          </Button>
+          <a href="/" className="text-link"><ArrowLeft aria-hidden="true" />{copy.back}</a>
+        </>
+      }
+      form={{ version: v, source: 'uninstall', turnstileSiteKey }}
+    />
   );
 }

@@ -1,7 +1,8 @@
 export const REASONS = ['broke', 'noEffect', 'notNeeded', 'other'] as const;
 export type Reason = (typeof REASONS)[number];
 
-export const FEEDBACK_SOURCES = ['uninstall', 'popup'] as const;
+/** uninstall：卸载页；popup：插件面板打开的 /feedback；website：从官网首页进入的 /feedback */
+export const FEEDBACK_SOURCES = ['uninstall', 'popup', 'website'] as const;
 export type FeedbackSource = (typeof FEEDBACK_SOURCES)[number];
 
 export const LIMITS = { site: 2048, details: 2000, email: 254 } as const;
@@ -65,7 +66,7 @@ const siteLabel = (site: string) => {
 };
 
 export function formatFeedbackEmail(data: Feedback) {
-  const kind = data.source === 'popup' ? 'Feedback' : 'Uninstall feedback';
+  const kind = data.source === 'uninstall' ? 'Uninstall feedback' : 'Feedback';
   const host = siteLabel(data.site);
   const subject = [
     `[Always Light Mode${data.version ? ` v${data.version}` : ''}] ${kind} - ${data.reason}`,

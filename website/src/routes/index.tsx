@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
-import { ArrowUpRightIcon, PlusIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, ArrowUpRightIcon, ChatCircleTextIcon, PlusIcon } from '@phosphor-icons/react';
 import { BrandMark } from '@/components/brand-mark';
 import { ChromeMark } from '@/components/chrome-mark';
 import { LightModePreview } from '@/components/light-mode-preview';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Reveal } from '@/components/reveal';
+import { SunBurst } from '@/components/sun-burst';
 
 const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/always-light-mode/njnammmpdodmfkodnfpammnpdcbhnlcm';
 const GITHUB_URL = 'https://github.com/chen86860/always-light-mode';
@@ -30,8 +31,8 @@ const questions = [
   { question: 'Can I turn it off for one website?', answer: 'Yes. Open the extension and use the site switch. Your preference is saved, so the site stays excluded next time.' },
   { question: 'Does it work on every website?', answer: 'It works with many common dark themes, but some sites only have a dark design. Browser settings pages and the Chrome Web Store cannot be changed by extensions.' },
   { question: 'Which browsers can I use?', answer: 'Install from the Chrome Web Store on Chrome, Edge, Brave, Arc and other compatible Chromium browsers. Firefox users can build it from the source project.', link: { href: `${GITHUB_URL}#development`, label: 'Firefox build steps' } },
-  { question: 'Does it track my browsing?', answer: 'The extension does not include analytics or track your browsing. Preferences use your browser’s sync storage. Feedback is shared only when you choose to send it by email.', id: 'privacy' },
-  { question: 'What if a page looks wrong?', answer: 'Open the extension and turn it off for that site. You can also use the feedback option to tell us which website needs attention.' },
+  { question: 'Does it track my browsing?', answer: 'The extension does not include analytics or track your browsing. Preferences use your browser’s sync storage. Feedback is sent only when you submit the feedback form.', id: 'privacy' },
+  { question: 'What if a page looks wrong?', answer: 'Open the extension and turn it off for that site. Then tell us which website needs attention, and we will look into a fix.', link: { href: '/feedback', label: 'Report a site', internal: true } },
 ];
 
 const navigation = [
@@ -39,18 +40,6 @@ const navigation = [
   { id: 'how-it-works', label: 'How it works' },
   { id: 'questions', label: 'Questions' },
 ];
-
-// 首屏右上角缓慢旋转的光芒，纯装饰
-function SunBurst() {
-  return (
-    <svg className="sun-burst" viewBox="0 0 400 400" aria-hidden="true">
-      <g className="sun-rays">
-        {Array.from({ length: 24 }, (_, index) => <rect key={index} x="197" y="8" width="6" height={index % 2 ? 44 : 72} rx="3" transform={`rotate(${index * 15} 200 200)`} />)}
-      </g>
-      <circle className="sun-core" cx="200" cy="200" r="96" />
-    </svg>
-  );
-}
 
 function InstallButton({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
   return (
@@ -81,6 +70,7 @@ function LandingPage() {
           <BrandMark />
           <nav aria-label="Main navigation" className="main-navigation">
             {navigation.map(({ id, label }) => <a key={id} href={`#${id}`} className="nav-link" aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}
+            <a href="/feedback" className="nav-link">Feedback</a>
           </nav>
           <InstallButton size="sm" />
         </div>
@@ -125,13 +115,14 @@ function LandingPage() {
         <section className="shell section-space questions-layout" id="questions" aria-labelledby="questions-title">
           <div>
             <h2 id="questions-title" className="section-title">Questions</h2>
-            <a href="mailto:support@emmmm.dev" className="text-link mt-4">Ask us something else<ArrowUpRightIcon aria-hidden="true" /></a>
+            <p className="questions-feedback">Something not working, or an idea to share? Every message is read by the developer.</p>
+            <a href="/feedback" className="feedback-cta"><ChatCircleTextIcon aria-hidden="true" />Send feedback<ArrowRightIcon aria-hidden="true" /></a>
           </div>
           <div className="questions-list">
             {questions.map(({ question, answer, id, link }) => (
               <details key={question} id={id}>
                 <summary><h3>{question}</h3><PlusIcon aria-hidden="true" /></summary>
-                <p>{answer}{link && <> <a className="underline underline-offset-4" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></>}</p>
+                <p>{answer}{link && <> <a className="underline underline-offset-4" href={link.href} {...('internal' in link ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{link.label}</a></>}</p>
               </details>
             ))}
           </div>
@@ -145,7 +136,7 @@ function LandingPage() {
         </section>
       </main>
 
-      <footer className="shell site-footer"><BrandMark /><nav aria-label="Footer navigation"><a href="#privacy" className="nav-link" onClick={() => { const item = document.getElementById('privacy'); if (item instanceof HTMLDetailsElement) item.open = true; }}>Privacy</a><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="nav-link">GitHub</a><a href="mailto:support@emmmm.dev" className="nav-link">Contact</a></nav><p>© {new Date().getFullYear()} Always Light Mode</p></footer>
+      <footer className="shell site-footer"><BrandMark /><nav aria-label="Footer navigation"><a href="#privacy" className="nav-link" onClick={() => { const item = document.getElementById('privacy'); if (item instanceof HTMLDetailsElement) item.open = true; }}>Privacy</a><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="nav-link">GitHub</a><a href="/feedback" className="nav-link">Feedback</a></nav><p>© {new Date().getFullYear()} Always Light Mode</p></footer>
     </div>
   );
 }
