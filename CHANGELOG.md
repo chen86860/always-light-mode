@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.9.0 (2026-12-07)
+
+### Added
+
+- **Webdock dashboard forced to light.** `app.webdock.io` dropped its own light theme and now
+  ships a single set of dark design tokens, so there was nothing to switch to. The extension
+  now supplies a light set of those tokens: text that used `--color-white`, the
+  `--color-neutral-*` borders and fills, darker status colors that stay readable on white,
+  white text kept on solid buttons, and the site's own dark-text logo.
+- **The popup tells you when a site has no light version.** After the extension applies, the
+  content script samples the page background at a few points in the viewport. If most of
+  them are still dark, the site row says "This site has no light version" instead of "Light
+  mode applied", with a "Report this site" button below it.
+
+### Changed
+
+- **Feedback no longer needs an email app.** "Send feedback", "Report the problem" and
+  "Report this site" open a form on the website, pre-filled with the site, version and
+  reason. The form sends the report directly, and you can leave an email if you'd like a
+  reply. The in-popup text box and the `mailto:` draft are gone.
+
 ## 1.8.0 (2026-12-01)
 
 ### Added
