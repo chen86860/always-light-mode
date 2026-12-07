@@ -162,9 +162,9 @@
   .feedback-page[data-sent] .feedback-sun { @apply opacity-100; transform: translateY(2.5rem) scale(1.08); }
   .feedback-header { @apply relative flex items-center justify-between gap-4 py-5; }
   .feedback-layout { @apply grid gap-12 pb-16 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24 lg:pb-24 lg:pt-6; }
-  .feedback-intro { @apply max-w-md self-start lg:sticky lg:top-12; }
-  .feedback-intro h1 { @apply mt-5 text-4xl font-semibold tracking-tight md:text-6xl; }
-  .feedback-intro > p:not(.eyebrow) { @apply mt-6 text-lg text-muted-foreground; }
+  .feedback-intro { @apply max-w-xl self-start lg:sticky lg:top-12; }
+  .feedback-intro h1 { @apply mt-5 text-4xl font-semibold tracking-tight whitespace-pre-line md:text-6xl; }
+  .feedback-intro > p:not(.eyebrow) { @apply mt-6 max-w-md text-lg text-muted-foreground; }
   .feedback-intro > .feedback-intro-note { @apply mt-8 flex items-start gap-3 text-base; }
   .feedback-intro-note svg { @apply mt-1 size-4 shrink-0; }
   .feedback-form { @apply rounded-2xl border border-black/10 bg-white p-5 md:p-6; box-shadow: 0 40px 80px -48px color-mix(in srgb, var(--brand) 55%, rgb(0 0 0 / 0.45)); }
