@@ -112,7 +112,14 @@ const main = async () => {
     // 已启用但页面仍是深色：网站没有浅色版本，不能再显示"已应用"
     const noLight = applied && stillDark;
     siteToggle.checked = applied;
-    siteLabel.textContent = excluded ? t('siteExcluded') : noLight ? t('siteNoLight') : t('siteApplied');
+    // 排除是站点自身的持久状态，优先于总开关提示
+    siteLabel.textContent = excluded
+      ? t('siteExcluded')
+      : !enabled
+        ? t('siteOff')
+        : noLight
+          ? t('siteNoLight')
+          : t('siteApplied');
     siteLabel.classList.toggle('applied', applied && !noLight);
     siteLabel.classList.toggle('warn', noLight);
     reportSite.hidden = !noLight;
@@ -171,14 +178,15 @@ const main = async () => {
   });
 
   // 页面被弄坏时：排除本站并强制刷新（MAIN world 补丁已打在页面上，只有刷新才能彻底移除），
-  // 面板保持展开，焦点交给「报告问题」，趁用户还在现场引导反馈
+  // 收起展开区，底部回到主色的「发送反馈」按钮，焦点交给它
   turnOffSite.addEventListener('click', async () => {
     if (!host) return;
     excluded = true;
+    feedbackSection.classList.remove('open');
     render();
     await saveExcluded();
     if (tab?.id) await browser.tabs.reload(tab.id);
-    reportProblem.focus();
+    $('feedback-toggle').focus();
   });
 
   // 页面没有浅色版本时如实提示：放在最后异步探测，不阻塞首次渲染和事件绑定

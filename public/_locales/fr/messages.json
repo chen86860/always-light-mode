@@ -23,6 +23,10 @@
     "message": "Ce site est exclu",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "Le mode clair est désactivé",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "Ce site n'a pas de version claire",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

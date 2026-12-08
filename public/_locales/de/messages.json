@@ -23,6 +23,10 @@
     "message": "Diese Website ist ausgeschlossen",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "Heller Modus ist aus",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "Diese Seite hat keine helle Version",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

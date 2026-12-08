@@ -23,6 +23,10 @@
     "message": "이 사이트는 제외됨",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "라이트 모드가 꺼져 있음",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "이 사이트에는 라이트 버전이 없습니다",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

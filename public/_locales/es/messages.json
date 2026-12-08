@@ -23,6 +23,10 @@
     "message": "Este sitio está excluido",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "El modo claro está desactivado",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "Este sitio no tiene versión clara",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

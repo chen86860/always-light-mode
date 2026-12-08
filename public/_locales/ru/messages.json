@@ -23,6 +23,10 @@
     "message": "Этот сайт исключён",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "Светлый режим выключен",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "У этого сайта нет светлой версии",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

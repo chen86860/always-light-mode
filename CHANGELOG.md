@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.1 (2026-12-08)
+
+### Fixed
+
+- **No more half-hidden button in the popup footer.** When the current site was excluded,
+  the top edge of the collapsed "Report the problem" button peeked out below "Send
+  feedback". "Send feedback" is now a solid amber button, and the popup keeps the same
+  height whether the extension is on or off.
+- **"Turn off for this site" collapses the footer.** After turning a site off, the footer
+  goes back to the "Send feedback" button instead of leaving "Report the problem" open
+  below it.
+- **The site row no longer says "Light mode applied" when the extension is off.** It now
+  says "Light mode is off". Excluded sites still say "This site is excluded".
+
 ## 1.9.0 (2026-12-07)
 
 ### Added

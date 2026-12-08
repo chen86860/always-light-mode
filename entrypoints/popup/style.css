@@ -245,6 +245,30 @@ body {
   color: var(--ink);
 }
 
+/* 「发送反馈」状态（本站未生效、点击直接跳官网）：没有可展开内容，入口做成主色按钮。
+   展开区收起时仍留着 4px 内边距，不隐藏的话会露出「报告问题」按钮的顶边 */
+.feedback:not(.can-turn-off):not(.open) .feedback-body {
+  display: none;
+}
+
+/* 补回被隐藏的展开区内边距，保证切换状态时窗口高度不变 */
+.feedback:not(.can-turn-off):not(.open) {
+  padding-bottom: 4px;
+}
+
+.feedback:not(.can-turn-off):not(.open) .feedback-toggle {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--sun-deep);
+  color: oklch(0.99 0.008 90);
+  font-weight: 600;
+  transition: background 0.2s var(--ease-out);
+}
+
+.feedback:not(.can-turn-off):not(.open) .feedback-toggle:hover {
+  background: oklch(0.66 0.16 60);
+}
+
 .sponsor {
   display: inline-flex;
   align-items: center;

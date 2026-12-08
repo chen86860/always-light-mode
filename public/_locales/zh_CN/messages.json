@@ -23,6 +23,10 @@
     "message": "此网站已排除",
     "description": "Popup: site status when the site is excluded"
   },
+  "siteOff": {
+    "message": "浅色模式已关闭",
+    "description": "Popup: site status when the extension is turned off globally"
+  },
   "siteNoLight": {
     "message": "此网站没有浅色版本",
     "description": "Popup: site status when the page is still dark after enabling (the site has no light version)"

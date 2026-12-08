@@ -51,7 +51,7 @@ test('开关状态机：总开关联动站点开关，排除站点写入存储',
   // 总开关关闭 → 站点开关也显示关闭
   await page.click('#global-toggle');
   await expect.poll(async () => (await readState(page)).siteChecked).toBe(false);
-  expect((await readState(page)).panelOff).toBe(true);
+  expect(await readState(page)).toMatchObject({ panelOff: true, siteLabel: 'Light mode is off' });
 
   // 恢复 → 站点开关回到开启
   await page.click('#global-toggle');
@@ -130,9 +130,23 @@ test('页面异常入口：底部展开后一键关闭本站、强制刷新，�
   expect(await page.evaluate(() => (window as unknown as { __reloaded: number[] }).__reloaded)).toEqual([999]);
   expect(await readState(page)).toMatchObject({ siteChecked: false });
   expect(await page.isVisible('#turn-off-site')).toBe(false);
+  // 关闭后收起展开区，底部回到「发送反馈」按钮，不再露出「报告问题」
   expect(await page.textContent('#label-feedback')).toBe('Send feedback');
-  expect(await page.evaluate(() => document.activeElement?.id)).toBe('report-problem');
+  expect(await page.evaluate(() => document.querySelector('.feedback')?.classList.contains('open'))).toBe(false);
+  expect(await page.isVisible('#report-problem')).toBe(false);
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('feedback-toggle');
 
+  await page.click('#feedback-toggle');
+  const url = await openedUrl(page);
+  expect(url?.searchParams.get('site')).toBe('https://github.com/');
+});
+
+test('页面异常入口：展开后点「报告问题」带上 broke 原因', async ({ context, serviceWorker, extensionId }) => {
+  void serviceWorker;
+  const page = await context.newPage();
+  await openPopup(page, extensionId);
+
+  await page.click('#feedback-toggle');
   await page.click('#report-problem');
   const url = await openedUrl(page);
   expect(url?.searchParams.get('reason')).toBe('broke');
