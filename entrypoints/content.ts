@@ -4,6 +4,7 @@ import { setupStyleObserver, teardownStyleObserver } from './utils/observers/sty
 import { setupThemeObserver, teardownThemeObserver } from './utils/observers/theme-observer';
 import { setupShadowObserver, teardownShadowObserver } from './utils/observers/shadow-observer';
 import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-music';
+import { setupCoindcxFix, teardownCoindcxFix } from './utils/sites/coindcx';
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
 import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { setupWebdockFix, teardownWebdockFix } from './utils/sites/webdock';
@@ -56,6 +57,7 @@ export default defineContentScript({
       setupOpencodeFix();
       setupWechatFix();
       setupWebdockFix();
+      setupCoindcxFix();
     };
 
     const disable = () => {
@@ -69,6 +71,7 @@ export default defineContentScript({
       teardownOpencodeFix();
       teardownWechatFix();
       teardownWebdockFix();
+      teardownCoindcxFix();
       restoreDarkRules();
       restoreMetaColorScheme();
       removeLightModeStyle();
