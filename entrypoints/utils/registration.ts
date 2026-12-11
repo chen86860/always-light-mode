@@ -1,4 +1,4 @@
-import { lightModeEnabledStorage, disabledSitesStorage } from './storage';
+import { lightModeEnabledStorage, disabledSitesStorage, siteModeStorage, enabledSitesStorage } from './storage';
 
 const SCRIPT_IDS = ['alm-style', 'alm-page-patch'];
 
@@ -22,13 +22,22 @@ export const syncContentScripts = async () => {
   const isEnabled = await lightModeEnabledStorage.getValue();
   if (!isEnabled) return;
 
-  const disabledSites = await disabledSitesStorage.getValue();
+  const builtinExcludes = BUILTIN_EXCLUDED_DOMAINS.map((domain) => `*://*.${domain}/*`);
+  // 「仅选定站点」模式：只匹配用户开启的站点；一个都没有时不注册
+  const chosenOnly = (await siteModeStorage.getValue()) === 'chosen';
+  let matches = ['<all_urls>'];
+  let excludeMatches = builtinExcludes;
+  if (chosenOnly) {
+    const enabledSites = await enabledSitesStorage.getValue();
+    if (enabledSites.length === 0) return;
+    matches = enabledSites.map((host: string) => `*://${host}/*`);
+  } else {
+    const disabledSites = await disabledSitesStorage.getValue();
+    excludeMatches = [...builtinExcludes, ...disabledSites.map((host: string) => `*://${host}/*`)];
+  }
   const common = {
-    matches: ['<all_urls>'],
-    excludeMatches: [
-      ...BUILTIN_EXCLUDED_DOMAINS.map((domain) => `*://*.${domain}/*`),
-      ...disabledSites.map((host: string) => `*://${host}/*`),
-    ],
+    matches,
+    excludeMatches,
     runAt: 'document_start' as const,
     allFrames: true,
     persistAcrossSessions: true,

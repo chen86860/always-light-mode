@@ -7,7 +7,13 @@ import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-m
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
 import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { setupWebdockFix, teardownWebdockFix } from './utils/sites/webdock';
-import { lightModeEnabledStorage, disabledSitesStorage } from './utils/storage';
+import {
+  lightModeEnabledStorage,
+  disabledSitesStorage,
+  siteModeStorage,
+  enabledSitesStorage,
+  isSiteOn,
+} from './utils/storage';
 import { isInjectableDocument } from './utils/document-type';
 import { isPageStillDark } from './utils/page-tone';
 
@@ -78,12 +84,11 @@ export default defineContentScript({
 
     // 无刷新响应开关变化
     const applyState = async () => {
-      const enabled = await lightModeEnabledStorage.getValue();
-      const disabledSites = await disabledSitesStorage.getValue();
-      const on = enabled && !disabledSites.includes(location.hostname);
-      on ? enable() : disable();
+      (await isSiteOn(location.hostname)) ? enable() : disable();
     };
     lightModeEnabledStorage.watch(applyState);
     disabledSitesStorage.watch(applyState);
+    siteModeStorage.watch(applyState);
+    enabledSitesStorage.watch(applyState);
   },
 });

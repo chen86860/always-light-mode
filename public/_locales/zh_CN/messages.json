@@ -54,5 +54,21 @@
   "reportProblem": {
     "message": "报告问题",
     "description": "Popup: button in the problem panel that opens the feedback page for the current site"
+  },
+  "modeLabel": {
+    "message": "生效范围",
+    "description": "Popup: accessible label of the scope selector (all sites vs. only chosen sites)"
+  },
+  "modeAll": {
+    "message": "所有网站",
+    "description": "Popup: scope option — apply light mode to every site except excluded ones"
+  },
+  "modeChosen": {
+    "message": "仅我选择的网站",
+    "description": "Popup: scope option — apply light mode only to sites the user turns on"
+  },
+  "siteNotChosen": {
+    "message": "尚未对此网站开启",
+    "description": "Popup: site status in \"only chosen sites\" mode when the current site is not turned on"
   }
 }

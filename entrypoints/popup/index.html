@@ -31,6 +31,18 @@
         <input type="checkbox" id="global-toggle" class="switch switch-lg" />
       </label>
 
+      <!-- 生效范围：所有站点（可逐站排除）/ 仅对用户开启的站点生效 -->
+      <div class="mode" role="radiogroup" id="mode-group">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="all" />
+          <span id="label-mode-all">All sites</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="chosen" />
+          <span id="label-mode-chosen">Chosen sites only</span>
+        </label>
+      </div>
+
       <!-- 当前站点 -->
       <label class="site" for="site-toggle" id="site-row">
         <span class="site-text">
@@ -50,7 +62,7 @@
       <!-- 问题反馈：当前站点可关闭时入口为「页面显示异常？」，展开后先给一键关闭，再是报告问题；否则直接打开官网反馈页 -->
       <section class="feedback">
         <div class="footer-bar">
-          <button type="button" class="feedback-toggle" id="feedback-toggle">
+          <button type="button" class="feedback-toggle" id="feedback-toggle" aria-controls="feedback-body">
             <svg class="icon-mail" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
               <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
               <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
