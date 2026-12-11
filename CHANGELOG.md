@@ -22,6 +22,8 @@
 - **No more hidden buttons when pressing Tab.** The collapsed "Turn off for this site" and
   "Report the problem" buttons can no longer receive keyboard focus, and the "Page looks
   broken?" toggle reports whether it is expanded to screen readers.
+- **CoinDCX trading pages are readable.** Labels such as Available, Margin and Max Buy, and
+  white icons like the logo, star and +/− buttons, no longer turn white on white.
 
 ## 1.9.1 (2026-12-08)
 
