@@ -54,5 +54,21 @@
   "reportProblem": {
     "message": "문제 신고",
     "description": "Popup: button in the problem panel that opens the feedback page for the current site"
+  },
+  "modeLabel": {
+    "message": "적용 범위",
+    "description": "Popup: accessible label of the scope selector (all sites vs. only chosen sites)"
+  },
+  "modeAll": {
+    "message": "모든 사이트",
+    "description": "Popup: scope option — apply light mode to every site except excluded ones"
+  },
+  "modeChosen": {
+    "message": "선택한 사이트만",
+    "description": "Popup: scope option — apply light mode only to sites the user turns on"
+  },
+  "siteNotChosen": {
+    "message": "이 사이트에서 켜지 않음",
+    "description": "Popup: site status in \"only chosen sites\" mode when the current site is not turned on"
   }
 }

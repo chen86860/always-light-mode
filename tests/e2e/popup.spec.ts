@@ -121,7 +121,15 @@ test('页面异常入口：底部展开后一键关闭本站、强制刷新，�
   // 站点可关闭时，底部入口是「页面显示异常？」而不是「邮件反馈」
   expect(await page.textContent('#label-feedback')).toBe('Page looks broken?');
   expect(await page.evaluate(() => document.querySelector('.feedback')?.classList.contains('open'))).toBe(false);
+  // 收起时展开区 inert，被裁掉的按钮不能被 Tab 到；入口带 aria-expanded
+  const feedbackA11y = () =>
+    page.evaluate(() => ({
+      inert: (document.getElementById('feedback-body') as HTMLElement).inert,
+      expanded: document.getElementById('feedback-toggle')?.getAttribute('aria-expanded'),
+    }));
+  expect(await feedbackA11y()).toEqual({ inert: true, expanded: 'false' });
   await page.click('#feedback-toggle');
+  expect(await feedbackA11y()).toEqual({ inert: false, expanded: 'true' });
   await page.click('#turn-off-site');
 
   await expect
@@ -134,6 +142,8 @@ test('页面异常入口：底部展开后一键关闭本站、强制刷新，�
   expect(await page.textContent('#label-feedback')).toBe('Send feedback');
   expect(await page.evaluate(() => document.querySelector('.feedback')?.classList.contains('open'))).toBe(false);
   expect(await page.isVisible('#report-problem')).toBe(false);
+  // 入口变回直接跳转，不再是展开开关
+  expect(await feedbackA11y()).toEqual({ inert: true, expanded: null });
   expect(await page.evaluate(() => document.activeElement?.id)).toBe('feedback-toggle');
 
   await page.click('#feedback-toggle');

@@ -44,7 +44,7 @@ e2e 测试加载的是构建产物，改完源码后要先 `pnpm build` 再单�
 
 ### 状态
 
-`utils/storage.ts` 中有两项状态，都存在 `storage.sync`：`isLightModeEnabled`（总开关）和 `disabledSites`（用户排除的 hostname 列表）。
+`utils/storage.ts` 中的状态都存在 `storage.sync`：`isLightModeEnabled`（总开关）、`siteMode`（`all` 所有站点 / `chosen` 仅选定站点）、`disabledSites`（`all` 模式下排除的 hostname）、`enabledSites`（`chosen` 模式下开启的 hostname）。站点是否生效统一由 `isSiteOn()` 判断；`chosen` 模式下注册的 `matches` 只包含 `enabledSites`，列表为空时不注册。
 
 ## 测试
 

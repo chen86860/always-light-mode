@@ -1,4 +1,10 @@
-import { lightModeEnabledStorage, disabledSitesStorage } from '../utils/storage';
+import {
+  lightModeEnabledStorage,
+  disabledSitesStorage,
+  siteModeStorage,
+  enabledSitesStorage,
+  type SiteMode,
+} from '../utils/storage';
 import { syncContentScripts, updateIcon, getHostname, isBuiltinExcluded } from '../utils/registration';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -12,6 +18,9 @@ const turnOffSite = $<HTMLButtonElement>('turn-off-site');
 const reportSite = $<HTMLButtonElement>('report-site');
 const reportProblem = $<HTMLButtonElement>('report-problem');
 const feedbackSection = document.querySelector('.feedback') as HTMLElement;
+const feedbackToggle = $<HTMLButtonElement>('feedback-toggle');
+const feedbackBody = $('feedback-body');
+const modeInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="mode"]')];
 
 const t = (key: string) => browser.i18n.getMessage(key as Parameters<typeof browser.i18n.getMessage>[0]);
 
@@ -20,10 +29,27 @@ const applyTexts = () => {
   $('label-global').textContent = t('forceLight');
   $('label-feedback').textContent = t('feedback');
   $('label-sponsor').textContent = t('sponsor');
+  $('label-mode-all').textContent = t('modeAll');
+  $('label-mode-chosen').textContent = t('modeChosen');
+  $('mode-group').setAttribute('aria-label', t('modeLabel'));
   turnOffSite.textContent = t('turnOffSite');
   reportProblem.textContent = t('reportProblem');
   $('label-report-site').textContent = t('reportSite');
   document.title = t('appName');
+};
+
+/**
+ * 展开区收起时设为 inert：被裁掉的按钮不能再被 Tab 到或被读屏读到。
+ * 只有入口作为展开开关（本站可关闭）时才带 aria-expanded，直接跳官网时不带。
+ */
+const syncFeedbackA11y = () => {
+  const open = feedbackSection.classList.contains('open');
+  feedbackBody.inert = !open;
+  if (feedbackSection.classList.contains('can-turn-off')) {
+    feedbackToggle.setAttribute('aria-expanded', String(open));
+  } else {
+    feedbackToggle.removeAttribute('aria-expanded');
+  }
 };
 
 const FEEDBACK_URL = 'https://always-light-mode.emmmm.dev/feedback';
@@ -95,13 +121,22 @@ const main = async () => {
   // 只带 http(s) 页面的 URL，chrome:// 等内部页不带
   const siteUrl = host ? tab?.url : undefined;
   const isEnabled = await lightModeEnabledStorage.getValue();
-  const disabledSites = await disabledSitesStorage.getValue();
+  let mode = await siteModeStorage.getValue();
 
   // 内置黑名单站点固定为排除，站点开关不可操作
   const builtinExcluded = host ? isBuiltinExcluded(host) : false;
-  let excluded = host ? builtinExcluded || disabledSites.includes(host) : false;
+  // excluded：当前站点在当前模式下不生效（all 模式在排除列表里，chosen 模式不在开启列表里）
+  const isExcluded = async (m: SiteMode) => {
+    if (!host) return false;
+    if (builtinExcluded) return true;
+    return m === 'chosen'
+      ? !(await enabledSitesStorage.getValue()).includes(host)
+      : (await disabledSitesStorage.getValue()).includes(host);
+  };
+  let excluded = await isExcluded(mode);
   let stillDark = false;
   globalToggle.checked = isEnabled;
+  for (const input of modeInputs) input.checked = input.value === mode;
 
   // 站点开关反映实际生效状态：总开关关闭时它也显示为关闭
   const render = () => {
@@ -114,7 +149,9 @@ const main = async () => {
     siteToggle.checked = applied;
     // 排除是站点自身的持久状态，优先于总开关提示
     siteLabel.textContent = excluded
-      ? t('siteExcluded')
+      ? mode === 'chosen' && !builtinExcluded
+        ? t('siteNotChosen')
+        : t('siteExcluded')
       : !enabled
         ? t('siteOff')
         : noLight
@@ -127,6 +164,7 @@ const main = async () => {
     feedbackSection.classList.toggle('can-turn-off', applied);
     $('label-feedback').textContent = applied ? t('siteBroken') : t('feedback');
     turnOffSite.hidden = !applied;
+    syncFeedbackA11y();
   };
 
   if (host) {
@@ -142,12 +180,13 @@ const main = async () => {
   render();
 
   // 底部入口：可关闭本站时展开问题面板，否则直接去官网反馈页
-  $('feedback-toggle').addEventListener('click', () => {
+  feedbackToggle.addEventListener('click', () => {
     if (!feedbackSection.classList.contains('can-turn-off') && !feedbackSection.classList.contains('open')) {
       void openFeedback(siteUrl);
       return;
     }
     feedbackSection.classList.toggle('open');
+    syncFeedbackA11y();
   });
   reportProblem.addEventListener('click', () => openFeedback(siteUrl, 'broke'));
   reportSite.addEventListener('click', () => openFeedback(siteUrl, 'noEffect'));
@@ -161,13 +200,26 @@ const main = async () => {
     await reloadIfNeeded(tab?.id, globalToggle.checked && !excluded);
   });
 
+  // 把当前站点写进当前模式对应的列表：all 模式写排除列表，chosen 模式写开启列表
   const saveExcluded = async () => {
     if (!host) return;
-    const sites = await disabledSitesStorage.getValue();
-    const next = excluded ? [...new Set([...sites, host])] : sites.filter((site: string) => site !== host);
-    await disabledSitesStorage.setValue(next);
+    const list = mode === 'chosen' ? enabledSitesStorage : disabledSitesStorage;
+    const add = mode === 'chosen' ? !excluded : excluded;
+    const sites = await list.getValue();
+    await list.setValue(add ? [...new Set([...sites, host])] : sites.filter((site: string) => site !== host));
     await syncContentScripts();
   };
+
+  for (const input of modeInputs) {
+    input.addEventListener('change', async () => {
+      mode = input.value as SiteMode;
+      excluded = await isExcluded(mode);
+      render();
+      await siteModeStorage.setValue(mode);
+      await syncContentScripts();
+      await reloadIfNeeded(tab?.id, globalToggle.checked && !excluded);
+    });
+  }
 
   siteToggle.addEventListener('change', async () => {
     if (!host) return;
@@ -186,7 +238,7 @@ const main = async () => {
     render();
     await saveExcluded();
     if (tab?.id) await browser.tabs.reload(tab.id);
-    $('feedback-toggle').focus();
+    feedbackToggle.focus();
   });
 
   // 页面没有浅色版本时如实提示：放在最后异步探测，不阻塞首次渲染和事件绑定

@@ -54,5 +54,21 @@
   "reportProblem": {
     "message": "Signaler le problème",
     "description": "Popup: button in the problem panel that opens the feedback page for the current site"
+  },
+  "modeLabel": {
+    "message": "Appliquer à",
+    "description": "Popup: accessible label of the scope selector (all sites vs. only chosen sites)"
+  },
+  "modeAll": {
+    "message": "Tous les sites",
+    "description": "Popup: scope option — apply light mode to every site except excluded ones"
+  },
+  "modeChosen": {
+    "message": "Sites choisis",
+    "description": "Popup: scope option — apply light mode only to sites the user turns on"
+  },
+  "siteNotChosen": {
+    "message": "Non activé sur ce site",
+    "description": "Popup: site status in \"only chosen sites\" mode when the current site is not turned on"
   }
 }

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.10.0 (2026-12-11)
+
+### Added
+
+- **Use light mode only on the sites you choose.** A new "All sites / Chosen sites only"
+  switch sits under the main toggle. In "Chosen sites only" mode nothing is changed by
+  default, and the site switch turns light mode on for the current site instead of
+  excluding it. Content scripts are registered only for the chosen sites. Each mode keeps
+  its own list, so switching back and forth loses nothing.
+
+### Changed
+
+- **Quieter popup footer.** "Send feedback" is a plain link again in every state, so it no
+  longer outshines the site switch when light mode isn't on for the current site.
+- **More readable popup text.** The app name and the unselected mode option use darker
+  text, and switches that are off now have an outline.
+
+### Fixed
+
+- **No more hidden buttons when pressing Tab.** The collapsed "Turn off for this site" and
+  "Report the problem" buttons can no longer receive keyboard focus, and the "Page looks
+  broken?" toggle reports whether it is expanded to screen readers.
+
 ## 1.9.1 (2026-12-08)
 
 ### Fixed

@@ -64,8 +64,60 @@ body {
 
 .master-app {
   font-size: 11px;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   letter-spacing: 0.02em;
+}
+
+/* ---- 生效范围：分段选择 ---- */
+
+.mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: -4px 0 14px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--line);
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.mode-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 500;
+  color: oklch(0.48 0.02 70);
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+/* 原生 radio 保留键盘方向键切换，只隐藏外观 */
+.mode-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mode-option:hover {
+  color: var(--ink);
+}
+
+.mode-option:has(input:checked) {
+  background: oklch(0.995 0.004 90);
+  color: var(--ink);
+  box-shadow: 0 1px 2px oklch(0.3 0.02 60 / 0.15);
+}
+
+.mode-option:has(input:focus-visible) {
+  outline: 2px solid var(--sun-deep);
+  outline-offset: 1px;
 }
 
 /* ---- 站点行 ---- */
@@ -147,7 +199,8 @@ body {
   outline-offset: 2px;
 }
 
-/* 扩展关闭或页面不支持时，站点行退场 */
+/* 扩展关闭或页面不支持时，生效范围和站点行退场 */
+.panel.off .mode,
 .panel.off .site,
 .site.unavailable {
   opacity: 0.4;
@@ -184,6 +237,10 @@ body {
   background: oklch(0.995 0.004 90);
   box-shadow: 0 1px 2px oklch(0.3 0.02 60 / 0.25);
   transition: transform 0.25s var(--ease-out);
+}
+
+.switch:not(:checked) {
+  box-shadow: inset 0 0 0 1px oklch(0.6 0.02 75);
 }
 
 .switch:checked {
@@ -245,7 +302,8 @@ body {
   color: var(--ink);
 }
 
-/* 「发送反馈」状态（本站未生效、点击直接跳官网）：没有可展开内容，入口做成主色按钮。
+/* 「发送反馈」状态（本站未生效、点击直接跳官网）：没有可展开内容。
+   入口保持灰字链接，不抢下一步操作（例如打开本站开关）的视线；
    展开区收起时仍留着 4px 内边距，不隐藏的话会露出「报告问题」按钮的顶边 */
 .feedback:not(.can-turn-off):not(.open) .feedback-body {
   display: none;
@@ -254,19 +312,6 @@ body {
 /* 补回被隐藏的展开区内边距，保证切换状态时窗口高度不变 */
 .feedback:not(.can-turn-off):not(.open) {
   padding-bottom: 4px;
-}
-
-.feedback:not(.can-turn-off):not(.open) .feedback-toggle {
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: var(--sun-deep);
-  color: oklch(0.99 0.008 90);
-  font-weight: 600;
-  transition: background 0.2s var(--ease-out);
-}
-
-.feedback:not(.can-turn-off):not(.open) .feedback-toggle:hover {
-  background: oklch(0.66 0.16 60);
 }
 
 .sponsor {

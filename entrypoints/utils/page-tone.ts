@@ -27,7 +27,7 @@ const toRgba = (color: string): [number, number, number, number] | null => {
   return [r, g, b, a / 255];
 };
 
-const luminance = ([r, g, b]: [number, number, number, number]) => {
+export const luminance = ([r, g, b]: [number, number, number, number]) => {
   const f = (v: number) => {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -35,7 +35,7 @@ const luminance = ([r, g, b]: [number, number, number, number]) => {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 };
 
-const backgroundAt = (el: Element | null) => {
+export const backgroundAt = (el: Element | null) => {
   for (let node = el; node; node = node.parentElement) {
     const { backgroundColor } = getComputedStyle(node);
     if (backgroundColor === 'transparent' || backgroundColor === 'rgba(0, 0, 0, 0)') continue;
