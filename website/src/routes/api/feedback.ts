@@ -1,19 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { env } from 'cloudflare:workers';
-import { formatFeedbackEmail, parseFeedback, type FeedbackSource } from '@/lib/feedback';
+import { formatFeedbackEmail, parseFeedback } from '@/lib/feedback';
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const FROM = { email: 'feedback@emmmm.dev', name: 'Always Light Mode' };
 
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
 
-/**
- * Turnstile 服务端校验：token 只能用一次，有效期 5 分钟。
- * 卸载页用的是单独的 widget，按 source 选对应的 secret；token 和 secret 不属于同一个 widget 时校验直接失败
- */
-async function verifyTurnstile(token: string, ip: string | null, source: FeedbackSource) {
+/** Turnstile 服务端校验：token 只能用一次，有效期 5 分钟 */
+async function verifyTurnstile(token: string, ip: string | null) {
   const form = new FormData();
-  form.append('secret', source === 'uninstall' ? env.TURNSTILE_UNINSTALL_SECRET_KEY : env.TURNSTILE_SECRET_KEY);
+  form.append('secret', env.TURNSTILE_SECRET_KEY);
   form.append('response', token);
   if (ip) form.append('remoteip', ip);
   const res = await fetch(SITEVERIFY_URL, { method: 'POST', body: form });
@@ -39,7 +36,7 @@ export const Route = createFileRoute('/api/feedback')({
         const parsed = parseFeedback(body);
         if (!parsed.ok) return json(400, { ok: false, error: parsed.error });
 
-        const captcha = await verifyTurnstile(parsed.token, request.headers.get('CF-Connecting-IP'), parsed.data.source);
+        const captcha = await verifyTurnstile(parsed.token, request.headers.get('CF-Connecting-IP'));
         if (!captcha.success) {
           console.warn('turnstile rejected', captcha['error-codes']);
           return json(403, { ok: false, error: 'captcha_failed' });

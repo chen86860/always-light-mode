@@ -7,12 +7,11 @@
   // 反馈表单（/api/feedback）经 Email Service 发信；发件域名 emmmm.dev 需在 Email Service 中完成接入
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["feedback@emmmm.dev"] }],
   "vars": {
-    // Turnstile 公开 site key（本地开发在 .dev.vars 里覆盖为官方测试 key）
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAEI_58lEX65crf2_",
-    // 卸载页单独用一个非交互模式（non-interactive）的 widget；模式在 Cloudflare 后台按 widget 设置
-    "TURNSTILE_UNINSTALL_SITE_KEY": "0x4AAAAAAGx6m3N3D8IdrpoN"
+    // Turnstile 公开 site key（本地开发在 .dev.vars 里覆盖为官方测试 key）。
+    // 这是本站专用的非交互模式（non-interactive）widget，模式在 Cloudflare 后台按 widget 设置
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGx6m3N3D8IdrpoN"
   },
   "send_metrics": false
-  // secrets（wrangler secret put）：TURNSTILE_SECRET_KEY、TURNSTILE_UNINSTALL_SECRET_KEY、FEEDBACK_TO（收件地址，需为已验证的目标地址）
+  // secrets（wrangler secret put）：TURNSTILE_SECRET_KEY、FEEDBACK_TO（收件地址，需为已验证的目标地址）
   // 本地开发写在 .dev.vars
 }
