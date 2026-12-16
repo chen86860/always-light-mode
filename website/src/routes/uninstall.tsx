@@ -21,7 +21,7 @@ const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/always-light-
 /** 插件卸载后由 runtime.setUninstallURL 打开：/uninstall?v=<版本>&lang=<UI 语言> */
 function UninstallPage() {
   const { v, lang } = Route.useSearch();
-  const { turnstileSiteKey } = Route.useLoaderData();
+  const { turnstileUninstallSiteKey } = Route.useLoaderData();
   const { locale, copy } = resolveCopy(lang);
 
   return (
@@ -42,7 +42,7 @@ function UninstallPage() {
           <a href="/" className="text-link"><ArrowLeft aria-hidden="true" />{copy.back}</a>
         </>
       }
-      form={{ version: v, source: 'uninstall', turnstileSiteKey }}
+      form={{ version: v, source: 'uninstall', turnstileSiteKey: turnstileUninstallSiteKey }}
     />
   );
 }
