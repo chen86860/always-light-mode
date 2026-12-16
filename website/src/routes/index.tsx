@@ -17,7 +17,7 @@ export const Route = createFileRoute('/')({ component: LandingPage });
 const features = [
   { title: 'Beats built-in dark themes', body: 'Sites that switch to dark on their own, through media queries, theme classes or saved settings, still load light.' },
   { title: 'Off for one site, instantly', body: 'Prefer a site in dark? Switch it off there and the page changes in place. The choice is remembered.' },
-  { title: 'Open source, no tracking', body: 'No analytics and no account. Every line that runs in your browser is on GitHub.', link: { href: GITHUB_URL, label: 'Read the source' } },
+  { title: 'Open source, no tracking', body: 'The extension has no analytics and no account. Every line that runs in your browser is on GitHub.', link: { href: GITHUB_URL, label: 'Read the source' } },
 ];
 
 const steps = [
@@ -31,7 +31,7 @@ const questions = [
   { question: 'Can I turn it off for one website?', answer: 'Yes. Open the extension and use the site switch. Your preference is saved, so the site stays excluded next time.' },
   { question: 'Does it work on every website?', answer: 'It works with many common dark themes, but some sites only have a dark design. Browser settings pages and the Chrome Web Store cannot be changed by extensions.' },
   { question: 'Which browsers can I use?', answer: 'Install from the Chrome Web Store on Chrome, Edge, Brave, Arc and other compatible Chromium browsers. Firefox users can build it from the source project.', link: { href: `${GITHUB_URL}#development`, label: 'Firefox build steps' } },
-  { question: 'Does it track my browsing?', answer: 'The extension does not include analytics or track your browsing. Preferences use your browser’s sync storage. Feedback is sent only when you submit the feedback form.', id: 'privacy' },
+  { question: 'Does it track my browsing?', answer: 'The extension does not include analytics or track your browsing. Preferences use your browser’s sync storage. Feedback is sent only when you submit the feedback form. This website uses PostHog to count visits; it never sees what you browse.', id: 'privacy' },
   { question: 'What if a page looks wrong?', answer: 'Open the extension and turn it off for that site. Then tell us which website needs attention, and we will look into a fix.', link: { href: '/feedback', label: 'Report a site', internal: true } },
 ];
 

@@ -3,6 +3,7 @@ import { Toaster } from 'sonner';
 import { ArrowLeftIcon as ArrowLeft } from '@phosphor-icons/react';
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
+import { PostHogAnalytics } from '@/lib/posthog';
 import stylesheet from '@/styles/globals.css?url';
 
 export const Route = createRootRoute({
@@ -26,5 +27,6 @@ export const Route = createRootRoute({
 });
 
 function Root() {
-  return <html lang="en"><head><HeadContent /></head><body><a href="#main-content" className="skip-link">Skip to content</a><Outlet /><Toaster /><Scripts /></body></html>;
+  // PostHog 每个页面都在 load 后的空闲期拉起，提前握手
+  return <html lang="en"><head><HeadContent /><link rel="preconnect" href="https://a.emmmm.dev" /></head><body><a href="#main-content" className="skip-link">Skip to content</a><Outlet /><Toaster /><PostHogAnalytics /><Scripts /></body></html>;
 }

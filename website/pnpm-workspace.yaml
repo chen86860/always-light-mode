@@ -1,5 +1,12 @@
 packages:
   - .
 allowBuilds:
+  # posthog-js 的依赖，postinstall 只打印赞助信息，不需要执行
+  core-js: false
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@posthog/browser-common@0.16.7'
+  - '@posthog/core@1.73.4'
+  - '@posthog/types@1.429.1'
+  - posthog-js@1.462.0
