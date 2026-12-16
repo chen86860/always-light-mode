@@ -110,7 +110,7 @@ export default function UninstallForm({
 
         <Field className="gap-2.5">
           <FieldLabel className="text-base font-medium" htmlFor="site">{copy.siteLabel}</FieldLabel>
-          <Input id="site" name="site" inputMode="url" autoComplete="url" maxLength={LIMITS.site} value={site} onChange={(e) => setSite(e.target.value)} placeholder={copy.sitePlaceholder} className="feedback-input bg-background px-4 py-3 text-base md:text-base" />
+          <Input id="site" name="site" inputMode="url" autoComplete="url" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="next" maxLength={LIMITS.site} value={site} onChange={(e) => setSite(e.target.value)} placeholder={copy.sitePlaceholder} className="feedback-input bg-background px-4 py-3 text-base placeholder:text-foreground/60 md:text-base" />
         </Field>
 
         <Field className="gap-2.5">
@@ -123,7 +123,7 @@ export default function UninstallForm({
 
         <Field className="gap-2.5" data-invalid={emailInvalid || undefined}>
           <FieldLabel className="text-base font-medium" htmlFor="email">{copy.emailLabel}</FieldLabel>
-          <Input id="email" name="email" type="email" autoComplete="email" maxLength={LIMITS.email} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-invalid={emailInvalid || undefined} aria-describedby="email-hint" className="feedback-input bg-background px-4 py-3 text-base md:text-base" />
+          <Input id="email" name="email" type="email" autoComplete="email" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" maxLength={LIMITS.email} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-invalid={emailInvalid || undefined} aria-describedby="email-hint" className="feedback-input bg-background px-4 py-3 text-base placeholder:text-foreground/60 md:text-base" />
           <FieldDescription id="email-hint">{emailInvalid ? <span role="alert" className="feedback-error">{copy.emailError}</span> : copy.emailHint}</FieldDescription>
         </Field>
 
