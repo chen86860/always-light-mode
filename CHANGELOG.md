@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.1 (2026-12-21)
+
+### Fixed
+
+- **Revolut web app turns light.** app.revolut.com stayed dark when your Revolut theme was
+  set to dark, because the app wraps its pages and dialogs in their own dark theme. Those
+  layers now switch to Revolut's built-in light theme too.
+
 ## 1.10.0 (2026-12-11)
 
 ### Added
