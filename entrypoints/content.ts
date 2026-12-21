@@ -6,6 +6,7 @@ import { setupShadowObserver, teardownShadowObserver } from './utils/observers/s
 import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-music';
 import { setupCoindcxFix, teardownCoindcxFix } from './utils/sites/coindcx';
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
+import { setupRevolutFix, teardownRevolutFix } from './utils/sites/revolut';
 import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { setupWebdockFix, teardownWebdockFix } from './utils/sites/webdock';
 import {
@@ -58,6 +59,7 @@ export default defineContentScript({
       setupWechatFix();
       setupWebdockFix();
       setupCoindcxFix();
+      setupRevolutFix();
     };
 
     const disable = () => {
@@ -72,6 +74,7 @@ export default defineContentScript({
       teardownWechatFix();
       teardownWebdockFix();
       teardownCoindcxFix();
+      teardownRevolutFix();
       restoreDarkRules();
       restoreMetaColorScheme();
       removeLightModeStyle();
