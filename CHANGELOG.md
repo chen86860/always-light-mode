@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.3 (2026-12-23)
+
+### Fixed
+
+- **Every turns light.** The home page, article lists, search, login, guides and feature
+  stories on every.to only come in dark, so those pages are now inverted to light, while
+  photos, videos and the blue brand sections keep their look. Articles that are already
+  light stay as they are.
+
 ## 1.10.2 (2026-12-23)
 
 ### Fixed
