@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.2 (2026-12-23)
+
+### Fixed
+
+- **Spotify is readable again.** Buttons, input borders and card backgrounds disappeared on
+  Spotify pages. The login page now uses Spotify's built-in light theme. Sign-up and
+  password reset pages have no light theme, so they keep their original dark look.
+- **Spotify's web player turns light.** open.spotify.com only comes in dark, so the page is
+  now inverted to light, while covers, videos and the play button keep their real colors.
+
 ## 1.10.1 (2026-12-21)
 
 ### Fixed
