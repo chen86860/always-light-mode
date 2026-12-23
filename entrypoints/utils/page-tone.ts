@@ -49,10 +49,14 @@ export const backgroundAt = (el: Element | null) => {
 export const isPageStillDark = () => {
   const { innerWidth: w, innerHeight: h } = window;
   if (!w || !h) return false;
+  // 整页反色的站点（见 sites/spotify.ts）：计算样式里的背景色是反色前的值，按反色后的判断
+  const inverted = getComputedStyle(document.documentElement).filter.includes('invert(1)');
   let dark = 0;
   for (const [x, y] of SAMPLES) {
     const bg = backgroundAt(document.elementFromPoint(x * w, y * h));
-    if (bg && luminance(bg) < 0.2) dark++;
+    if (!bg) continue;
+    const [r, g, b, a] = bg;
+    if (luminance(inverted ? [255 - r, 255 - g, 255 - b, a] : bg) < 0.2) dark++;
   }
   return dark > SAMPLES.length / 2;
 };

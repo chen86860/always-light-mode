@@ -7,6 +7,7 @@ import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-m
 import { setupCoindcxFix, teardownCoindcxFix } from './utils/sites/coindcx';
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
 import { setupRevolutFix, teardownRevolutFix } from './utils/sites/revolut';
+import { setupSpotifyFix, teardownSpotifyFix } from './utils/sites/spotify';
 import { setupWechatFix, teardownWechatFix } from './utils/sites/wechat';
 import { setupWebdockFix, teardownWebdockFix } from './utils/sites/webdock';
 import {
@@ -60,6 +61,7 @@ export default defineContentScript({
       setupWebdockFix();
       setupCoindcxFix();
       setupRevolutFix();
+      setupSpotifyFix();
     };
 
     const disable = () => {
@@ -75,6 +77,7 @@ export default defineContentScript({
       teardownWebdockFix();
       teardownCoindcxFix();
       teardownRevolutFix();
+      teardownSpotifyFix();
       restoreDarkRules();
       restoreMetaColorScheme();
       removeLightModeStyle();

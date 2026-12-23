@@ -1,3 +1,4 @@
+import { isSpotifyThemeClass } from '../sites/spotify';
 import { DARK_THEME_NAMES } from '../theme-names';
 
 // token 级匹配：dark/night（可带 mode/theme 后缀）作为独立词段出现，
@@ -43,7 +44,7 @@ export const forceLightTheme = (element: HTMLElement) => {
 
   // 先收集再移除，避免遍历中修改 classList；只在命中时变更，防止触发页面自己的观察器
   for (const cls of Array.from(element.classList ?? [])) {
-    if (DARK_CLASS_TOKEN.test(cls)) {
+    if (DARK_CLASS_TOKEN.test(cls) && !isSpotifyThemeClass(cls)) {
       element.classList.remove(cls);
       classEdits.push({ element, token: cls });
     }
