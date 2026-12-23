@@ -5,6 +5,7 @@ import { setupThemeObserver, teardownThemeObserver } from './utils/observers/the
 import { setupShadowObserver, teardownShadowObserver } from './utils/observers/shadow-observer';
 import { setupAppleMusicFix, teardownAppleMusicFix } from './utils/sites/apple-music';
 import { setupCoindcxFix, teardownCoindcxFix } from './utils/sites/coindcx';
+import { setupEveryFix, teardownEveryFix } from './utils/sites/every';
 import { setupOpencodeFix, teardownOpencodeFix } from './utils/sites/opencode';
 import { setupRevolutFix, teardownRevolutFix } from './utils/sites/revolut';
 import { setupSpotifyFix, teardownSpotifyFix } from './utils/sites/spotify';
@@ -62,6 +63,7 @@ export default defineContentScript({
       setupCoindcxFix();
       setupRevolutFix();
       setupSpotifyFix();
+      setupEveryFix();
     };
 
     const disable = () => {
@@ -78,6 +80,7 @@ export default defineContentScript({
       teardownCoindcxFix();
       teardownRevolutFix();
       teardownSpotifyFix();
+      teardownEveryFix();
       restoreDarkRules();
       restoreMetaColorScheme();
       removeLightModeStyle();
